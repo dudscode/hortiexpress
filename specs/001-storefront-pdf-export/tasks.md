@@ -29,21 +29,21 @@ to enable independent implementation and testing of each story.
 
 **Purpose**: Scaffold the Angular 17 workspace and base tooling.
 
-- [ ] T001 Create Angular 17 standalone workspace at `hortiexpress-web/` via
+- [X] T001 Create Angular 17 standalone workspace at `hortiexpress-web/` via
       `npx -p @angular/cli@17 ng new hortiexpress-web --standalone --routing --style=scss --skip-git`
       (per [quickstart.md](./quickstart.md) §1).
-- [ ] T002 Install runtime dependencies in `hortiexpress-web/`:
+- [X] T002 Install runtime dependencies in `hortiexpress-web/`:
       `@tabler/icons-angular`, `html2canvas`, `jspdf`.
-- [ ] T003 [P] Replace Karma/Jasmine with Jest in `hortiexpress-web/`: install
+- [X] T003 [P] Replace Karma/Jasmine with Jest in `hortiexpress-web/`: install
       `jest`, `@types/jest`, `jest-preset-angular`; create `hortiexpress-web/jest.config.ts`
       and `hortiexpress-web/setup-jest.ts`; remove `karma.conf.js` and the `test`
       builder config from `hortiexpress-web/angular.json`'s Karma setup, and point the
       `test` script in `hortiexpress-web/package.json` to Jest (Constitution Principle
       II — Jest is the only permitted unit test framework).
-- [ ] T004 [P] Register `pt-BR` locale and provide `LOCALE_ID: 'pt-BR'` in
+- [X] T004 [P] Register `pt-BR` locale and provide `LOCALE_ID: 'pt-BR'` in
       `hortiexpress-web/src/app/app.config.ts` via `registerLocaleData(localePt)` from
       `@angular/common/locales/pt` (per [research.md](./research.md) §4).
-- [ ] T005 [P] Create global design tokens in `hortiexpress-web/src/styles/_tokens.scss`
+- [X] T005 [P] Create global design tokens in `hortiexpress-web/src/styles/_tokens.scss`
       (`--font-sans`, `--color-text-primary/secondary/tertiary`, brand green `#3a9a2e`,
       spacing/radius tokens derived from `hortiexpress_web_v2.html`) and import it from
       `hortiexpress-web/src/styles.scss`.
@@ -59,50 +59,50 @@ user story.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
-- [ ] T006 [P] Create `Product` model and `ProductBadge` enum in
+- [X] T006 [P] Create `Product` model and `ProductBadge` enum in
       `hortiexpress-web/src/app/core/models/product.model.ts` per
       [data-model.md](./data-model.md) "Product" / "ProductBadge".
-- [ ] T007 [P] Create `Category` model in
+- [X] T007 [P] Create `Category` model in
       `hortiexpress-web/src/app/core/models/category.model.ts` per
       [data-model.md](./data-model.md) "Category".
-- [ ] T008 [P] Create `CartItem` and `Cart` models in
+- [X] T008 [P] Create `CartItem` and `Cart` models in
       `hortiexpress-web/src/app/core/models/cart-item.model.ts` per
       [data-model.md](./data-model.md) "CartItem" / "Cart".
-- [ ] T009 [P] Create `ProductService` with ~8 static mock `Product` records spanning
+- [X] T009 [P] Create `ProductService` with ~8 static mock `Product` records spanning
       the 7 categories in `hortiexpress-web/src/app/core/services/product.service.ts`,
       exposing `products: Signal<Product[]>` and `productsByCategory(categoryId)`, plus
       `hortiexpress-web/src/app/core/services/product.service.spec.ts` (100% coverage)
       per [contracts/services.md](./contracts/services.md) "ProductService".
-- [ ] T010 [P] Create `CategoryService` with the 7 static `Category` records (`Todos`
+- [X] T010 [P] Create `CategoryService` with the 7 static `Category` records (`Todos`
       [isDefault: true], `Frutas`, `Legumes`, `Verduras`, `Ofertas`, `Laticínios`,
       `Padaria`) in `hortiexpress-web/src/app/core/services/category.service.ts`,
       exposing `categories: Signal<Category[]>` and `defaultCategoryId: Signal<string>`,
       plus `hortiexpress-web/src/app/core/services/category.service.spec.ts` (100%
       coverage, including the "exactly one isDefault" invariant) per
       [contracts/services.md](./contracts/services.md) "CategoryService".
-- [ ] T011 [P] Create `CartService` in
+- [X] T011 [P] Create `CartService` in
       `hortiexpress-web/src/app/core/services/cart.service.ts`, exposing
       `items: Signal<CartItem[]>`, `totalItemCount: Signal<number>` (computed), and
       `addItem(productId: string): void`, plus
       `hortiexpress-web/src/app/core/services/cart.service.spec.ts` (100% coverage,
       including increment-existing-item and zero-state cases) per
       [contracts/services.md](./contracts/services.md) "CartService".
-- [ ] T012 [P] Create shared `Badge` atom (`label`, `variant: 'oferta' | 'novidade'`
+- [X] T012 [P] Create shared `Badge` atom (`label`, `variant: 'oferta' | 'novidade'`
       inputs, `OnPush`) in `hortiexpress-web/src/app/components/shared/badge/` with
       `badge.component.ts`, `.scss`, and `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "Badge".
-- [ ] T013 [P] Create shared `PriceTag` atom (`price`, `unit` inputs, internal
+- [X] T013 [P] Create shared `PriceTag` atom (`price`, `unit` inputs, internal
       `CurrencyPipe` with `'BRL':'symbol':'1.2-2':'pt-BR'`, `OnPush`) in
       `hortiexpress-web/src/app/components/shared/price-tag/` with
       `price-tag.component.ts`, `.scss`, and `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "PriceTag".
-- [ ] T014 [P] Create shared `IconButton` atom (`icon`, `label`, `disabled` inputs,
+- [X] T014 [P] Create shared `IconButton` atom (`icon`, `label`, `disabled` inputs,
       `pressed` output, `aria-label` bound to `label`, `OnPush`) using
       `@tabler/icons-angular` in
       `hortiexpress-web/src/app/components/shared/icon-button/` with
       `icon-button.component.ts`, `.scss`, and `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "IconButton".
-- [ ] T015 Configure `hortiexpress-web/src/app/app.routes.ts` with a single `''` route
+- [X] T015 Configure `hortiexpress-web/src/app/app.routes.ts` with a single `''` route
       to `HomePage` (created in Phase 3) and wire `provideRouter(routes)` in
       `hortiexpress-web/src/app/app.config.ts`; reduce
       `hortiexpress-web/src/app/app.component.ts`/`.html` to a `<router-outlet>` only.
