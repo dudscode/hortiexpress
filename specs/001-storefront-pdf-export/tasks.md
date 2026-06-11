@@ -124,23 +124,23 @@ applicable), promo strip, and footer are all visible and populated.
 
 ### Implementation for User Story 1
 
-- [ ] T016 [P] [US1] Create `Navbar` component (logo, decorative search field, account
+- [X] T016 [P] [US1] Create `Navbar` component (logo, decorative search field, account
       icon, cart `IconButton` with hidden badge — `cartItemCount` input defaults
       unused/0 in this phase) in
       `hortiexpress-web/src/app/components/navbar/` with `navbar.component.ts`, `.scss`,
       `.spec.ts` per [contracts/components.md](./contracts/components.md) "Navbar".
-- [ ] T017 [P] [US1] Create `Hero` component (static promotional banner, delivery info,
+- [X] T017 [P] [US1] Create `Hero` component (static promotional banner, delivery info,
       featured-item row, placeholder CTAs) in
       `hortiexpress-web/src/app/components/hero/` with `hero.component.ts`, `.scss`,
       `.spec.ts` per [contracts/components.md](./contracts/components.md) "Hero".
-- [ ] T018 [P] [US1] Create `CategoryTabs` component (`categories`, `selectedCategoryId`
+- [X] T018 [P] [US1] Create `CategoryTabs` component (`categories`, `selectedCategoryId`
       inputs; renders one tab per category with the active tab visually highlighted to
       match `selectedCategoryId`; `categorySelected` output defined but not yet wired by
       `HomePage` in this phase) in
       `hortiexpress-web/src/app/components/category-tabs/` with
       `category-tabs.component.ts`, `.scss`, `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "CategoryTabs".
-- [ ] T019 [P] [US1] Create `ProductCard` component (`product` input; renders name,
+- [X] T019 [P] [US1] Create `ProductCard` component (`product` input; renders name,
       image, unit, `PriceTag`, and `Badge` only when
       `product().badge !== ProductBadge.NONE`; `addToCart` output defined but not yet
       wired by `ProductGrid` in this phase) in
@@ -148,21 +148,21 @@ applicable), promo strip, and footer are all visible and populated.
       `product-card.component.ts`, `.scss`, `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "ProductCard" (depends on
       T012, T013, T014).
-- [ ] T020 [US1] Create `ProductGrid` component (`products` input; renders a
+- [X] T020 [US1] Create `ProductGrid` component (`products` input; renders a
       `ProductCard` per product; renders a "no products found" message when
       `products().length === 0` per FR-004; `addToCart` output defined but not yet wired
       in this phase) in `hortiexpress-web/src/app/components/product-grid/` with
       `product-grid.component.ts`, `.scss`, `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "ProductGrid" (depends on
       T019).
-- [ ] T021 [P] [US1] Create `PromoStrip` component (static free-shipping promotion +
+- [X] T021 [P] [US1] Create `PromoStrip` component (static free-shipping promotion +
       coupon code) in `hortiexpress-web/src/app/components/promo-strip/` with
       `promo-strip.component.ts`, `.scss`, `.spec.ts` per
       [contracts/components.md](./contracts/components.md) "PromoStrip".
-- [ ] T022 [P] [US1] Create `Footer` component (static links and social icons) in
+- [X] T022 [P] [US1] Create `Footer` component (static links and social icons) in
       `hortiexpress-web/src/app/components/footer/` with `footer.component.ts`, `.scss`,
       `.spec.ts` per [contracts/components.md](./contracts/components.md) "Footer".
-- [ ] T023 [US1] Create `HomePage` smart component in
+- [X] T023 [US1] Create `HomePage` smart component in
       `hortiexpress-web/src/app/pages/home/` with `home.page.ts`, `.scss`,
       `.spec.ts`: inject `ProductService` and `CategoryService`; initialize
       `selectedCategoryId` from `CategoryService.defaultCategoryId()`; compute
@@ -171,9 +171,9 @@ applicable), promo strip, and footer are all visible and populated.
       inside a root element with `id="site-shell"` per
       [contracts/components.md](./contracts/components.md) "HomePage" (depends on
       T016–T022).
-- [ ] T024 [US1] Wire `HomePage` into `hortiexpress-web/src/app/app.routes.ts` `''`
+- [X] T024 [US1] Wire `HomePage` into `hortiexpress-web/src/app/app.routes.ts` `''`
       route (depends on T015, T023).
-- [ ] T025 [US1] Write Playwright e2e spec
+- [X] T025 [US1] Write Playwright e2e spec
       `hortiexpress-web/e2e/browse-catalog.spec.ts` asserting the navbar, hero, category
       bar, populated "Destaques do dia" grid (name, image, unit, BRL-formatted price,
       badges), promo strip, and footer are all visible on initial load (Acceptance
