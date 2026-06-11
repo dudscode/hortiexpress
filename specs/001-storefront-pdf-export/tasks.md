@@ -310,17 +310,17 @@ live across all category/filter states.
 **Purpose**: Final coverage, build/run verification, documentation, and responsive QA
 across all user stories.
 
-- [ ] T038 [P] Run `npx jest --coverage` in `hortiexpress-web/` and address any gaps
+- [X] T038 [P] Run `npx jest --coverage` in `hortiexpress-web/` and address any gaps
       until 100% statement/branch/function/line coverage is reached across all specs
       from T006–T037 (Constitution Principle II).
-- [ ] T039 Run `npm run build` (production) and `npm start` in `hortiexpress-web/` and
+- [X] T039 Run `npm run build` (production) and `npm start` in `hortiexpress-web/` and
       confirm both complete without errors (Constitution Principle IV; per
       [quickstart.md](./quickstart.md) §7).
-- [ ] T040 [P] Update `hortiexpress-web/README.md` (or repository-root `README.md`, per
+- [X] T040 [P] Update `hortiexpress-web/README.md` (or repository-root `README.md`, per
       final structure) with setup steps, npm scripts (`start`, `build`, `test`, e2e),
       architecture overview (smart/dumb split, signal-based services), and the "Salvar em
       PDF" feature description (Constitution Principle V).
-- [ ] T041 Perform manual/Playwright responsive verification at 360px, 640px, 768px, and
+- [X] T041 Perform manual/Playwright responsive verification at 360px, 640px, 768px, and
       1440px widths per [quickstart.md](./quickstart.md) §9, confirming no overlapping or
       cut-off content, navbar search hidden below 640px, footer/promo strip stacked below
       640px, and hero stacked below 768px (FR-010, SC-007).
