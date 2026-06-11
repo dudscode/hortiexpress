@@ -23,12 +23,14 @@ app-badge {
   align-self: flex-start;
 }
 
-.pcard-emoji {
-  font-size: 38px;
+.pcard-image {
   display: block;
-  text-align: center;
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
   margin-top: auto;
   margin-bottom: 10px;
+  border-radius: var(--radius-sm, 6px);
 }
 
 .pcard-name {

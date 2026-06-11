@@ -84,10 +84,13 @@
   min-width: 80px;
 }
 
-.hero-card-emoji {
-  font-size: 28px;
+.hero-card-image {
   display: block;
-  margin-bottom: 6px;
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0 auto 6px;
 }
 
 .hero-card-name {

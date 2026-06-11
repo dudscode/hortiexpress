@@ -14,7 +14,7 @@ import { PriceTagComponent } from '../shared/price-tag/price-tag.component';
       @if (product().badge !== ProductBadge.NONE) {
         <app-badge [label]="badgeLabel" [variant]="badgeVariant"></app-badge>
       }
-      <span class="pcard-emoji">{{ product().imageUrl }}</span>
+      <img class="pcard-image" [src]="product().imageUrl" [alt]="product().name" loading="lazy" />
       <div class="pcard-name">{{ product().name }}</div>
       <div class="pcard-unit">{{ product().unit }}</div>
       <div class="pcard-footer">

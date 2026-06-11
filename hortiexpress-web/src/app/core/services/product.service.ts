@@ -5,7 +5,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'morango',
     name: 'Morango',
-    imageUrl: '🍓',
+    imageUrl: 'assets/products/morango.jpg',
     categoryId: 'frutas',
     unit: 'bandeja 300g',
     price: 8.9,
@@ -14,7 +14,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'banana-prata',
     name: 'Banana prata',
-    imageUrl: '🍌',
+    imageUrl: 'assets/products/banana-prata.jpg',
     categoryId: 'frutas',
     unit: 'dúzia',
     price: 6.5,
@@ -23,7 +23,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'mirtilo',
     name: 'Mirtilo',
-    imageUrl: '🫐',
+    imageUrl: 'assets/products/mirtilo.jpg',
     categoryId: 'frutas',
     unit: 'caixinha 100g',
     price: 12.9,
@@ -32,7 +32,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'brocolis',
     name: 'Brócolis',
-    imageUrl: '🥦',
+    imageUrl: 'assets/products/brocolis.jpg',
     categoryId: 'legumes',
     unit: 'unidade',
     price: 4.99,
@@ -41,7 +41,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'tomate-italiano',
     name: 'Tomate italiano',
-    imageUrl: '🍅',
+    imageUrl: 'assets/products/tomate-italiano.jpg',
     categoryId: 'legumes',
     unit: 'kg',
     price: 7.9,
@@ -50,7 +50,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'cenoura',
     name: 'Cenoura',
-    imageUrl: '🥕',
+    imageUrl: 'assets/products/cenoura.jpg',
     categoryId: 'legumes',
     unit: 'kg',
     price: 3.5,
@@ -59,7 +59,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'alface-crespa',
     name: 'Alface crespa',
-    imageUrl: '🥬',
+    imageUrl: 'assets/products/alface-crespa.jpg',
     categoryId: 'verduras',
     unit: 'unidade',
     price: 2.5,
@@ -68,7 +68,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'queijo-minas',
     name: 'Queijo minas',
-    imageUrl: '🧀',
+    imageUrl: 'assets/products/queijo-minas.jpg',
     categoryId: 'laticinios',
     unit: 'peça 500g',
     price: 24.9,
@@ -77,7 +77,7 @@ const MOCK_PRODUCTS: Product[] = [
   {
     id: 'cebola-roxa',
     name: 'Cebola roxa',
-    imageUrl: '🧅',
+    imageUrl: 'assets/products/cebola-roxa.jpg',
     categoryId: 'ofertas',
     unit: 'kg',
     price: 5.8,

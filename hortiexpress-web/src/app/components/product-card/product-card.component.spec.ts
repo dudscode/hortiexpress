@@ -15,7 +15,7 @@ describe('ProductCardComponent', () => {
   const baseProduct: Product = {
     id: 'p1',
     name: 'Morango',
-    imageUrl: '🍓',
+    imageUrl: 'assets/products/morango.jpg',
     categoryId: 'frutas',
     unit: 'bandeja 300g',
     price: 8.9,
@@ -40,11 +40,13 @@ describe('ProductCardComponent', () => {
     return fixture.nativeElement.querySelector(selector);
   }
 
-  it('renders the product name, emoji, unit and a price containing "R$"', () => {
+  it('renders the product name, image, unit and a price containing "R$"', () => {
     render(baseProduct);
 
     expect(query('.pcard-name')?.textContent).toBe('Morango');
-    expect(query('.pcard-emoji')?.textContent).toBe('🍓');
+    const image = query('.pcard-image') as HTMLImageElement;
+    expect(image.getAttribute('src')).toBe('assets/products/morango.jpg');
+    expect(image.alt).toBe('Morango');
     expect(query('.pcard-unit')?.textContent).toBe('bandeja 300g');
     expect(query('app-price-tag')?.textContent).toContain('R$');
   });

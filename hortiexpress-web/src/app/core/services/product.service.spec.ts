@@ -34,7 +34,7 @@ describe('ProductService', () => {
       expect(morango).toEqual({
         id: 'morango',
         name: 'Morango',
-        imageUrl: '🍓',
+        imageUrl: 'assets/products/morango.jpg',
         categoryId: 'frutas',
         unit: 'bandeja 300g',
         price: 8.9,

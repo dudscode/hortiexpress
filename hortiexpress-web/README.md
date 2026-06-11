@@ -89,6 +89,9 @@ pequeno. O próprio botão fica fora do `#site-shell` e não aparece no PDF.
 
 - Dados de produtos/categorias são estáticos e em memória (sem backend); o carrinho não
   é persistido entre sessões.
+- As fotos dos produtos vêm do Wikimedia Commons (licenças livres) e são servidas como
+  assets locais em `src/assets/products/` — fontes e licenças em
+  `src/assets/products/ATTRIBUTION.md`.
 - `npm audit` reporta avisos herdados do próprio Angular 17 e de tooling de
   desenvolvimento; a major do framework é um requisito do projeto e não deve ser
   alterada via `npm audit fix --force`.

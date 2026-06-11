@@ -7,7 +7,7 @@ export enum ProductBadge {
 export interface Product {
   id: string;
   name: string;
-  /** Visual representation of the product — in this mock-data app, an emoji character (e.g. '🍓'). */
+  /** Path to the product image (e.g. 'assets/products/morango.jpg'). */
   imageUrl: string;
   categoryId: string;
   unit: string;

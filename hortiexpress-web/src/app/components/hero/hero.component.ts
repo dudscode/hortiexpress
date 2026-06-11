@@ -23,17 +23,17 @@ import { TablerIconsModule } from 'angular-tabler-icons';
       </div>
       <div class="hero-right">
         <div class="hero-card">
-          <span class="hero-card-emoji">🥑</span>
+          <img class="hero-card-image" src="assets/products/abacate.jpg" alt="Abacate" />
           <div class="hero-card-name">Abacate</div>
           <div class="hero-card-price">R$ 4,90</div>
         </div>
         <div class="hero-card">
-          <span class="hero-card-emoji">🍓</span>
+          <img class="hero-card-image" src="assets/products/morango.jpg" alt="Morango" />
           <div class="hero-card-name">Morango</div>
           <div class="hero-card-price">R$ 8,90</div>
         </div>
         <div class="hero-card">
-          <span class="hero-card-emoji">🥦</span>
+          <img class="hero-card-image" src="assets/products/brocolis.jpg" alt="Brócolis" />
           <div class="hero-card-name">Brócolis</div>
           <div class="hero-card-price">R$ 4,99</div>
         </div>

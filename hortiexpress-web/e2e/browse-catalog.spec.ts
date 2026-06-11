@@ -33,7 +33,10 @@ test.describe('US1: browse the storefront catalog', () => {
 
     const morango = cards.filter({ hasText: 'Morango' }).first();
     await expect(morango.locator('.pcard-name')).toHaveText('Morango');
-    await expect(morango.locator('.pcard-emoji')).toHaveText('🍓');
+    const morangoImage = morango.locator('.pcard-image');
+    await expect(morangoImage).toBeVisible();
+    await expect(morangoImage).toHaveAttribute('src', 'assets/products/morango.jpg');
+    await expect(morangoImage).toHaveAttribute('alt', 'Morango');
     await expect(morango.locator('.pcard-unit')).toHaveText('bandeja 300g');
     await expect(morango.locator('app-price-tag')).toContainText(/R\$\s*8,90/);
     await expect(morango.locator('app-badge')).toHaveText('Oferta');

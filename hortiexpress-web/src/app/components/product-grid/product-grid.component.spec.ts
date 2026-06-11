@@ -16,7 +16,7 @@ describe('ProductGridComponent', () => {
     {
       id: 'p1',
       name: 'Morango',
-      imageUrl: '🍓',
+      imageUrl: 'assets/products/morango.jpg',
       categoryId: 'frutas',
       unit: 'bandeja 300g',
       price: 8.9,
@@ -25,7 +25,7 @@ describe('ProductGridComponent', () => {
     {
       id: 'p2',
       name: 'Banana prata',
-      imageUrl: '🍌',
+      imageUrl: 'assets/products/banana-prata.jpg',
       categoryId: 'frutas',
       unit: 'dúzia',
       price: 6.5,
