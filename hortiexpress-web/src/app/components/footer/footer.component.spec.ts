@@ -1,0 +1,41 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TablerIconsProvider } from 'angular-tabler-icons';
+
+import { APP_ICONS } from '../../core/icons';
+import { FooterComponent } from './footer.component';
+
+describe('FooterComponent', () => {
+  let fixture: ComponentFixture<FooterComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [FooterComponent],
+      providers: [TablerIconsProvider.pick(APP_ICONS)],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FooterComponent);
+    fixture.detectChanges();
+  });
+
+  function query(selector: string): HTMLElement | null {
+    return fixture.nativeElement.querySelector(selector);
+  }
+
+  it('renders the three placeholder links', () => {
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('.footer-links a') as NodeListOf<HTMLElement>,
+    ).map((a) => a.textContent?.trim());
+
+    expect(links).toEqual(['Sobre nós', 'Contato', 'Política de privacidade']);
+  });
+
+  it('renders the three social icons with accessible labels', () => {
+    expect(query('[aria-label="Instagram"]')).not.toBeNull();
+    expect(query('[aria-label="WhatsApp"]')).not.toBeNull();
+    expect(query('[aria-label="Facebook"]')).not.toBeNull();
+  });
+
+  it('renders the logo text containing "HortiExpress"', () => {
+    expect(query('.footer-logo')?.textContent).toContain('HortiExpress');
+  });
+});
