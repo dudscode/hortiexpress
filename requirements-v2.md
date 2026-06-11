@@ -1,0 +1,1 @@
+Preciso que agora evolua e  finalize todas as funcionalidades desse app, por enquanto ta estatico e deve continuar assim, mas crie os cenarios de incluir no carrinho, alterar/editar perfil, finalizar pagamento, buscar as frutas funcionando... use menos icones, precisa ser algo formal também não infantil e amador
