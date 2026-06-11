@@ -197,16 +197,16 @@ exactly one tab visually marked as active; selecting a category with no products
 
 ### Implementation for User Story 2
 
-- [ ] T026 [US2] Update `CategoryTabs`
+- [X] T026 [US2] Update `CategoryTabs`
       (`hortiexpress-web/src/app/components/category-tabs/category-tabs.component.ts`
       and `.spec.ts`) to emit `categorySelected` with the clicked category's `id` on tab
       click.
-- [ ] T027 [US2] Update `HomePage`
+- [X] T027 [US2] Update `HomePage`
       (`hortiexpress-web/src/app/pages/home/home.page.ts` and `.spec.ts`) to bind
       `CategoryTabs.categorySelected` to `onCategorySelected(categoryId)`, which sets
       `selectedCategoryId.set(categoryId)`, recomputing `visibleProducts` (depends on
       T023, T026).
-- [ ] T028 [US2] Write Playwright e2e spec
+- [X] T028 [US2] Write Playwright e2e spec
       `hortiexpress-web/e2e/category-filter.spec.ts` asserting: selecting a non-default
       category filters the grid to that category's products with exactly one active tab,
       and selecting a category with zero products shows the "no products found" message
