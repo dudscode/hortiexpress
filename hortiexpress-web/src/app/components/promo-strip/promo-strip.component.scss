@@ -1,0 +1,62 @@
+.promo-strip {
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border, #e2edd9);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.promo-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.promo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-brand-soft, #eaf3de);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  i-tabler {
+    width: 22px;
+    height: 22px;
+    color: var(--color-brand-dark, #3b6d11);
+  }
+}
+
+.promo-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #2c2c2a);
+  margin-bottom: 2px;
+}
+
+.promo-sub {
+  font-size: 12px;
+  color: var(--color-text-secondary, #5f5e5a);
+}
+
+.promo-code {
+  background: var(--color-brand-soft, #eaf3de);
+  color: var(--color-brand-darker, #27500a);
+  border: 0.5px dashed var(--color-brand-border, #639922);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .promo-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
