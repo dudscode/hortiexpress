@@ -269,10 +269,10 @@ loading indicator during export and an error+retry path on failure.
 
 ### Implementation for User Story 4
 
-- [ ] T034 [P] [US4] Create `PdfExportState` enum (`IDLE`, `EXPORTING`, `ERROR`) in
+- [X] T034 [P] [US4] Create `PdfExportState` enum (`IDLE`, `EXPORTING`, `ERROR`) in
       `hortiexpress-web/src/app/core/models/pdf-export-state.model.ts` per
       [data-model.md](./data-model.md) "PdfExportState".
-- [ ] T035 [US4] Create `PdfExportService` in
+- [X] T035 [US4] Create `PdfExportService` in
       `hortiexpress-web/src/app/core/services/pdf-export.service.ts`, exposing
       `state: Signal<PdfExportState>` and
       `exportCurrentView(targetElementId: string): Promise<void>`, implementing the
@@ -284,7 +284,7 @@ loading indicator during export and an error+retry path on failure.
       `html2canvas`/`jspdf` to cover success, failure, and overlap-prevention paths
       (100% coverage) per [contracts/services.md](./contracts/services.md)
       "PdfExportService" (depends on T034).
-- [ ] T036 [US4] Update `HomePage`
+- [X] T036 [US4] Update `HomePage`
       (`hortiexpress-web/src/app/pages/home/home.page.ts`, `.scss`, and `.spec.ts`) to:
       inject `PdfExportService`; add a "Salvar em PDF" `IconButton` (outside the
       `id="site-shell"` element) bound to `disabled = pdfExportState() === 'EXPORTING'`
@@ -293,7 +293,7 @@ loading indicator during export and an error+retry path on failure.
       `pdfExportState() === 'EXPORTING'`; render an error message with a retry control
       (re-invoking `onSavePdf()`) when `pdfExportState() === 'ERROR'` (FR-009) (depends
       on T023, T035).
-- [ ] T037 [US4] Write Playwright e2e spec
+- [X] T037 [US4] Write Playwright e2e spec
       `hortiexpress-web/e2e/save-as-pdf.spec.ts` asserting: clicking "Salvar em PDF"
       shows a loading indicator, triggers a PDF download containing the full page content
       (including content below the fold/at a narrow 360px viewport), and the button is
