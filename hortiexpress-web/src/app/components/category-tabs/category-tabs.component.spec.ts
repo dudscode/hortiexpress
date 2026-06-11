@@ -61,7 +61,12 @@ describe('CategoryTabsComponent', () => {
     expect(active[0].textContent?.trim()).toBe('Legumes');
   });
 
-  it('declares the categorySelected output', () => {
-    expect(component.categorySelected).toBeDefined();
+  it('emits categorySelected with the clicked category id', () => {
+    const emitted: string[] = [];
+    component.categorySelected.subscribe((id) => emitted.push(id));
+
+    tabs()[1].click();
+
+    expect(emitted).toEqual(['frutas']);
   });
 });

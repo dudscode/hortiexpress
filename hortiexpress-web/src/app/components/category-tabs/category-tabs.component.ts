@@ -14,6 +14,7 @@ import { Category } from '../../core/models/category.model';
           type="button"
           class="cat-tab"
           [class.active]="category.id === selectedCategoryId()"
+          (click)="categorySelected.emit(category.id)"
         >
           <i-tabler [name]="category.icon" aria-hidden="true"></i-tabler>
           {{ category.label }}
