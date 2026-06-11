@@ -44,4 +44,19 @@ test.describe('US1: browse the storefront catalog', () => {
     const banana = cards.filter({ hasText: 'Banana prata' }).first();
     await expect(banana.locator('app-badge')).toHaveCount(0);
   });
+
+  test('renders all product cards with a uniform minimum size', async ({ page }) => {
+    const heights = await page
+      .locator('app-product-card .pcard')
+      .evaluateAll((cards) => cards.map((card) => card.getBoundingClientRect().height));
+
+    expect(heights.length).toBeGreaterThan(0);
+    for (const height of heights) {
+      expect(height).toBeGreaterThanOrEqual(190);
+    }
+
+    // Cards with and without a badge must end up the same height
+    const uniqueHeights = new Set(heights.map((h) => Math.round(h)));
+    expect(uniqueHeights.size).toBe(1);
+  });
 });
