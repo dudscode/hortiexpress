@@ -228,24 +228,24 @@ items, no count indicator is shown.
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Update `ProductCard`
+- [X] T029 [US3] Update `ProductCard`
       (`hortiexpress-web/src/app/components/product-card/product-card.component.ts` and
       `.spec.ts`) to emit `addToCart` with `product().id` when its "Adicionar"
       `IconButton` is pressed (depends on T019).
-- [ ] T030 [US3] Update `ProductGrid`
+- [X] T030 [US3] Update `ProductGrid`
       (`hortiexpress-web/src/app/components/product-grid/product-grid.component.ts` and
       `.spec.ts`) to re-emit each `ProductCard.addToCart` event via its own `addToCart`
       output (depends on T020, T029).
-- [ ] T031 [US3] Update `Navbar`
+- [X] T031 [US3] Update `Navbar`
       (`hortiexpress-web/src/app/components/navbar/navbar.component.ts`,`.scss`, and
       `.spec.ts`) to render the cart badge with `cartItemCount()` only when
       `cartItemCount() > 0`, and hide it entirely otherwise (FR-006) (depends on T016).
-- [ ] T032 [US3] Update `HomePage`
+- [X] T032 [US3] Update `HomePage`
       (`hortiexpress-web/src/app/pages/home/home.page.ts` and `.spec.ts`) to inject
       `CartService`, bind `Navbar.cartItemCount` to `CartService.totalItemCount()`, and
       bind `ProductGrid.addToCart` to `onAddToCart(productId)`, which calls
       `CartService.addItem(productId)` (depends on T023, T030, T031, T011).
-- [ ] T033 [US3] Write Playwright e2e spec
+- [X] T033 [US3] Write Playwright e2e spec
       `hortiexpress-web/e2e/add-to-cart.spec.ts` asserting: the cart badge is hidden on
       initial load (zero items), and clicking "Adicionar" on a product card increments
       the visible cart item count (Acceptance Scenarios 1–2 of User Story 3).
