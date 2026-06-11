@@ -19,7 +19,11 @@ import { PriceTagComponent } from '../shared/price-tag/price-tag.component';
       <div class="pcard-unit">{{ product().unit }}</div>
       <div class="pcard-footer">
         <app-price-tag [price]="product().price" [unit]="product().unit"></app-price-tag>
-        <app-icon-button icon="plus" [label]="'Adicionar ' + product().name"></app-icon-button>
+        <app-icon-button
+          icon="plus"
+          [label]="'Adicionar ' + product().name"
+          (pressed)="addToCart.emit(product().id)"
+        ></app-icon-button>
       </div>
     </div>
   `,

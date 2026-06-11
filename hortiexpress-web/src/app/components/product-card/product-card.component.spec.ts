@@ -78,9 +78,13 @@ describe('ProductCardComponent', () => {
     expect(addButton?.getAttribute('aria-label')).toBe('Adicionar Morango');
   });
 
-  it('declares the addToCart output', () => {
+  it('emits addToCart with the product id when the add button is pressed', () => {
     render(baseProduct);
+    const emitted: string[] = [];
+    fixture.componentInstance.addToCart.subscribe((id) => emitted.push(id));
 
-    expect(fixture.componentInstance.addToCart).toBeDefined();
+    (query('app-icon-button button') as HTMLButtonElement).click();
+
+    expect(emitted).toEqual(['p1']);
   });
 });
