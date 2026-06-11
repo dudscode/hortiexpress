@@ -25,6 +25,7 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": ["core-js"],
             "assets": [
               "src/favicon.ico",
               "src/assets"

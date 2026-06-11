@@ -113,6 +113,9 @@ describe('PdfExportService', () => {
     expect(service.state()).toBe(PdfExportState.EXPORTING);
 
     await service.exportCurrentView('site-shell');
+
+    // Let the first call's lazy imports settle before asserting a single capture
+    await new Promise((resolve) => setTimeout(resolve, 0));
     expect(html2canvasMock).toHaveBeenCalledTimes(1);
 
     resolveCapture(mockCanvas(1000, 1000));

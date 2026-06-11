@@ -1,6 +1,4 @@
 import { Injectable, signal } from '@angular/core';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 
 import { PdfExportState } from '../models/pdf-export-state.model';
 
@@ -32,6 +30,12 @@ export class PdfExportService {
       if (!element) {
         throw new Error(`Element #${targetElementId} not found`);
       }
+
+      // Lazily loaded so the capture/PDF libraries stay out of the initial bundle.
+      const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
+        import('html2canvas'),
+        import('jspdf'),
+      ]);
 
       const canvas = await html2canvas(element, {
         scrollY: 0,
