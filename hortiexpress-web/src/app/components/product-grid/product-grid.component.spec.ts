@@ -65,6 +65,19 @@ describe('ProductGridComponent', () => {
     expect(cards().length).toBe(0);
   });
 
+  it('re-emits addToCart from a product card with the product id', () => {
+    render(products);
+    const emitted: string[] = [];
+    fixture.componentInstance.addToCart.subscribe((id) => emitted.push(id));
+
+    const addButton = fixture.nativeElement.querySelector(
+      'app-product-card app-icon-button button',
+    ) as HTMLButtonElement;
+    addButton.click();
+
+    expect(emitted).toEqual(['p1']);
+  });
+
   it('renders the section title', () => {
     render(products);
 

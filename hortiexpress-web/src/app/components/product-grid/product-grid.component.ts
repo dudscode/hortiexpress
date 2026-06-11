@@ -19,7 +19,10 @@ import { ProductCardComponent } from '../product-card/product-card.component';
       } @else {
         <div class="products">
           @for (p of products(); track p.id) {
-            <app-product-card [product]="p"></app-product-card>
+            <app-product-card
+              [product]="p"
+              (addToCart)="addToCart.emit($event)"
+            ></app-product-card>
           }
         </div>
       }
