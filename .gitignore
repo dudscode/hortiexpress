@@ -7,3 +7,11 @@ apm_modules/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Node.js / Angular
+node_modules/
+.angular/
+dist/
+coverage/
+*.log
+.env*
