@@ -27,6 +27,7 @@ import { ProductService } from '../../core/services/product.service';
       <app-category-tabs
         [categories]="categories()"
         [selectedCategoryId]="selectedCategoryId()"
+        (categorySelected)="onCategorySelected($event)"
       />
       <app-product-grid [products]="visibleProducts()" />
       <app-promo-strip />
@@ -45,4 +46,8 @@ export class HomePage {
   readonly visibleProducts = computed(() =>
     this.productService.productsByCategory(this.selectedCategoryId()),
   );
+
+  onCategorySelected(categoryId: string): void {
+    this.selectedCategoryId.set(categoryId);
+  }
 }

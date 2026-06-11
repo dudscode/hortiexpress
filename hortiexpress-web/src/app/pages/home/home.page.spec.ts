@@ -61,4 +61,30 @@ describe('HomePage', () => {
     expect(component.visibleProducts().every((p) => p.categoryId === 'frutas')).toBe(true);
     expect(component.visibleProducts().length).toBeGreaterThan(0);
   });
+
+  it('filters the grid when a category tab is clicked', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const frutasTab = Array.from(el.querySelectorAll<HTMLButtonElement>('.cat-tab')).find(
+      (tab) => tab.textContent?.includes('Frutas'),
+    );
+
+    frutasTab?.click();
+    fixture.detectChanges();
+
+    expect(component.selectedCategoryId()).toBe('frutas');
+    const cards = el.querySelectorAll('app-product-card');
+    expect(cards.length).toBe(component.visibleProducts().length);
+    expect(component.visibleProducts().every((p) => p.categoryId === 'frutas')).toBe(true);
+  });
+
+  it('shows the empty-state message for a category with no products', () => {
+    component.onCategorySelected('padaria');
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelectorAll('app-product-card').length).toBe(0);
+    expect(el.querySelector('.no-products')?.textContent).toContain(
+      'Nenhum produto encontrado',
+    );
+  });
 });
