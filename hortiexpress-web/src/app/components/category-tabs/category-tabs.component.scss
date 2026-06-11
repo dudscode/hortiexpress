@@ -1,0 +1,40 @@
+.cats-bar {
+  background: var(--color-surface);
+  border-bottom: 0.5px solid var(--color-border);
+  display: flex;
+  gap: 4px;
+  padding: 0 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 14px 16px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #444441;
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+
+  i-tabler {
+    width: 14px;
+    height: 14px;
+  }
+
+  &.active {
+    color: var(--color-brand);
+    border-bottom-color: var(--color-brand);
+    font-weight: 500;
+  }
+}
