@@ -1,0 +1,18 @@
+.badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+}
+
+.badge--oferta {
+  background: var(--color-badge-bg);
+  color: var(--color-badge-text);
+}
+
+.badge--novidade {
+  background: #e3f2fd;
+  color: #1565c0;
+}
