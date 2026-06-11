@@ -1,0 +1,86 @@
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
+registerLocaleData(localePt);
+
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TablerIconsProvider } from 'angular-tabler-icons';
+
+import { APP_ICONS } from '../../core/icons';
+import { Product, ProductBadge } from '../../core/models/product.model';
+import { ProductCardComponent } from './product-card.component';
+
+describe('ProductCardComponent', () => {
+  let fixture: ComponentFixture<ProductCardComponent>;
+
+  const baseProduct: Product = {
+    id: 'p1',
+    name: 'Morango',
+    imageUrl: '🍓',
+    categoryId: 'frutas',
+    unit: 'bandeja 300g',
+    price: 8.9,
+    badge: ProductBadge.NONE,
+  };
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [ProductCardComponent],
+      providers: [TablerIconsProvider.pick(APP_ICONS)],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(ProductCardComponent);
+  });
+
+  function render(product: Product): void {
+    fixture.componentRef.setInput('product', product);
+    fixture.detectChanges();
+  }
+
+  function query(selector: string): HTMLElement | null {
+    return fixture.nativeElement.querySelector(selector);
+  }
+
+  it('renders the product name, emoji, unit and a price containing "R$"', () => {
+    render(baseProduct);
+
+    expect(query('.pcard-name')?.textContent).toBe('Morango');
+    expect(query('.pcard-emoji')?.textContent).toBe('🍓');
+    expect(query('.pcard-unit')?.textContent).toBe('bandeja 300g');
+    expect(query('app-price-tag')?.textContent).toContain('R$');
+  });
+
+  it('shows the "Oferta" badge for a product with the OFERTA badge', () => {
+    render({ ...baseProduct, badge: ProductBadge.OFERTA });
+
+    const badge = query('app-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent?.trim()).toBe('Oferta');
+  });
+
+  it('shows the "Novidade" badge for a product with the NOVIDADE badge', () => {
+    render({ ...baseProduct, badge: ProductBadge.NOVIDADE });
+
+    const badge = query('app-badge');
+    expect(badge).not.toBeNull();
+    expect(badge?.textContent?.trim()).toBe('Novidade');
+  });
+
+  it('renders no app-badge element for a product without a badge', () => {
+    render({ ...baseProduct, badge: ProductBadge.NONE });
+
+    expect(query('app-badge')).toBeNull();
+  });
+
+  it('renders the add button with the accessible label "Adicionar <name>"', () => {
+    render(baseProduct);
+
+    const addButton = query('app-icon-button button');
+    expect(addButton?.getAttribute('aria-label')).toBe('Adicionar Morango');
+  });
+
+  it('declares the addToCart output', () => {
+    render(baseProduct);
+
+    expect(fixture.componentInstance.addToCart).toBeDefined();
+  });
+});
