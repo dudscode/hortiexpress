@@ -77,6 +77,32 @@ describe('HomePage', () => {
     expect(component.visibleProducts().every((p) => p.categoryId === 'frutas')).toBe(true);
   });
 
+  it('hides the cart badge initially and shows the count after adding products', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    expect(el.querySelector('.cart-badge')).toBeNull();
+
+    const addButton = el.querySelector(
+      'app-product-card app-icon-button button',
+    ) as HTMLButtonElement;
+    addButton.click();
+    fixture.detectChanges();
+
+    expect(component.cartItemCount()).toBe(1);
+    expect(el.querySelector('.cart-badge')?.textContent?.trim()).toBe('1');
+
+    addButton.click();
+    fixture.detectChanges();
+    expect(el.querySelector('.cart-badge')?.textContent?.trim()).toBe('2');
+  });
+
+  it('delegates onAddToCart to the CartService', () => {
+    component.onAddToCart('morango');
+    component.onAddToCart('morango');
+    component.onAddToCart('cenoura');
+
+    expect(component.cartItemCount()).toBe(3);
+  });
+
   it('shows the empty-state message for a category with no products', () => {
     component.onCategorySelected('padaria');
     fixture.detectChanges();
