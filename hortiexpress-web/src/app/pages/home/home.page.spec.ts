@@ -1,9 +1,12 @@
 import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
+import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { TablerIconsProvider } from 'angular-tabler-icons';
 
 import { APP_ICONS } from '../../core/icons';
+import { PdfExportState } from '../../core/models/pdf-export-state.model';
+import { PdfExportService } from '../../core/services/pdf-export.service';
 import { ProductService } from '../../core/services/product.service';
 import { HomePage } from './home.page';
 
@@ -12,11 +15,22 @@ registerLocaleData(localePt);
 describe('HomePage', () => {
   let fixture: ComponentFixture<HomePage>;
   let component: HomePage;
+  let pdfState: WritableSignal<PdfExportState>;
+  let exportCurrentView: jest.Mock;
 
   beforeEach(async () => {
+    pdfState = signal<PdfExportState>(PdfExportState.IDLE);
+    exportCurrentView = jest.fn().mockResolvedValue(undefined);
+
     await TestBed.configureTestingModule({
       imports: [HomePage],
-      providers: [TablerIconsProvider.pick(APP_ICONS)],
+      providers: [
+        TablerIconsProvider.pick(APP_ICONS),
+        {
+          provide: PdfExportService,
+          useValue: { state: pdfState.asReadonly(), exportCurrentView },
+        },
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HomePage);
@@ -112,5 +126,61 @@ describe('HomePage', () => {
     expect(el.querySelector('.no-products')?.textContent).toContain(
       'Nenhum produto encontrado',
     );
+  });
+
+  describe('"Salvar em PDF" control (US4)', () => {
+    function el(): HTMLElement {
+      return fixture.nativeElement as HTMLElement;
+    }
+
+    function saveButton(): HTMLButtonElement {
+      return el().querySelector('.pdf-export app-icon-button button') as HTMLButtonElement;
+    }
+
+    it('renders the export control outside the #site-shell element', () => {
+      const shell = el().querySelector('#site-shell');
+      const control = el().querySelector('.pdf-export');
+
+      expect(control).toBeTruthy();
+      expect(shell?.contains(control)).toBe(false);
+      expect(saveButton().getAttribute('aria-label')).toBe('Salvar em PDF');
+    });
+
+    it('exports the site-shell element when the button is pressed', () => {
+      saveButton().click();
+
+      expect(exportCurrentView).toHaveBeenCalledTimes(1);
+      expect(exportCurrentView).toHaveBeenCalledWith('site-shell');
+    });
+
+    it('disables the button and shows the loading indicator while EXPORTING', () => {
+      pdfState.set(PdfExportState.EXPORTING);
+      fixture.detectChanges();
+
+      expect(saveButton().disabled).toBe(true);
+      expect(el().querySelector('.pdf-export__loading')?.textContent).toContain('Gerando PDF');
+      expect(el().querySelector('.pdf-export__error')).toBeNull();
+    });
+
+    it('shows the error message with a retry control on ERROR', () => {
+      pdfState.set(PdfExportState.ERROR);
+      fixture.detectChanges();
+
+      expect(el().querySelector('.pdf-export__error')?.textContent).toContain(
+        'Falha ao gerar o PDF.',
+      );
+      expect(saveButton().disabled).toBe(false);
+
+      const retry = el().querySelector('.pdf-export__retry') as HTMLButtonElement;
+      retry.click();
+
+      expect(exportCurrentView).toHaveBeenCalledWith('site-shell');
+    });
+
+    it('hides loading and error indicators while IDLE', () => {
+      expect(el().querySelector('.pdf-export__loading')).toBeNull();
+      expect(el().querySelector('.pdf-export__error')).toBeNull();
+      expect(saveButton().disabled).toBe(false);
+    });
   });
 });
