@@ -1,0 +1,26 @@
+lockfile_version: '1'
+generated_at: '2026-06-11T02:39:42.319310+00:00'
+apm_version: 0.9.2
+dependencies:
+- repo_url: dudscode/skills
+  host: github.com
+  resolved_commit: 6c395cff0bf92dc58313d45acc03b3b2550295ca
+  virtual_path: packages/print-to-pdf
+  is_virtual: true
+  package_type: hybrid
+  deployed_files:
+  - .claude/skills/print-to-pdf
+  - .claude/skills/print-to-pdf
+  content_hash: sha256:edea7433f4dd3f6cc4099c6f4ea0b6eb4acbfacecf3de4b08b055f803f44d2d2
+- repo_url: dudscode/skills
+  host: github.com
+  resolved_commit: 6c395cff0bf92dc58313d45acc03b3b2550295ca
+  virtual_path: packages/feedback-avaliacao
+  is_virtual: true
+  depth: 2
+  resolved_by: dudscode/skills
+  package_type: hybrid
+  deployed_files:
+  - .claude/skills/feedback-avaliacao
+  - .claude/skills/feedback-avaliacao
+  content_hash: sha256:ddbe04fc4e5ed1e7cb804a83e6ecf6b6e52d55361991958c3d9c83dcb1d5c67b

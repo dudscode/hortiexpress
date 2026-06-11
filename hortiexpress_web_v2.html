@@ -1,0 +1,201 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.site { font-family: var(--font-sans); background: #f5f8f3; }
+.navbar { background: #fff; border-bottom: 0.5px solid #d6e8d0; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 60px; }
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-logo-icon { width: 34px; height: 34px; background: #3a9a2e; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.nav-logo-icon i { color: #fff; font-size: 17px; }
+.nav-logo-text { font-size: 18px; font-weight: 500; color: #1e1e1e; }
+.nav-logo-text span { color: #3a9a2e; }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-search { display: flex; align-items: center; gap: 6px; background: #f0f5ee; border-radius: 8px; padding: 6px 12px; border: 0.5px solid #d6e8d0; }
+.nav-search i { color: #3a9a2e; font-size: 15px; }
+.nav-search input { border: none; background: transparent; outline: none; font-size: 13px; color: var(--color-text-primary); width: 160px; }
+.nav-search input::placeholder { color: var(--color-text-tertiary); }
+.nav-cart { position: relative; cursor: pointer; }
+.nav-cart i { font-size: 22px; color: #3a9a2e; }
+.cart-badge { position: absolute; top: -4px; right: -6px; width: 16px; height: 16px; background: #e53935; border-radius: 50%; font-size: 10px; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 500; border: 1.5px solid #fff; }
+.hero { background: #3a9a2e; padding: 40px 28px; display: flex; align-items: center; justify-content: space-between; }
+.hero-left { max-width: 340px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.18); color: #e8f8e4; font-size: 12px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+.hero-title { font-size: 26px; font-weight: 500; color: #fff; line-height: 1.3; margin-bottom: 10px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.80); margin-bottom: 22px; line-height: 1.6; }
+.hero-btns { display: flex; gap: 10px; }
+.btn-white { background: #fff; color: #3a9a2e; border: none; border-radius: 8px; padding: 10px 20px; font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.5); border-radius: 8px; padding: 10px 20px; font-size: 13px; cursor: pointer; }
+.hero-right { display: flex; gap: 12px; }
+.hero-card { background: rgba(255,255,255,0.14); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 12px; padding: 16px 20px; text-align: center; min-width: 80px; }
+.hero-card-emoji { font-size: 28px; display: block; margin-bottom: 6px; }
+.hero-card-name { font-size: 12px; color: rgba(255,255,255,0.85); margin-bottom: 2px; }
+.hero-card-price { font-size: 13px; font-weight: 500; color: #fff; }
+.cats-bar { background: #fff; border-bottom: 0.5px solid #e2edd9; display: flex; gap: 4px; padding: 0 28px; overflow-x: auto; }
+.cats-bar::-webkit-scrollbar { display: none; }
+.cat-tab { flex-shrink: 0; padding: 14px 16px; font-size: 13px; color: #444441; cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+.cat-tab.active { color: #3a9a2e; border-bottom-color: #3a9a2e; font-weight: 500; }
+.main { padding: 24px 28px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-title { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+.see-all { font-size: 13px; color: #3a9a2e; cursor: pointer; }
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
+.pcard { background: #fff; border: 0.5px solid #e2edd9; border-radius: 12px; padding: 14px 12px; cursor: pointer; }
+.pcard:hover { border-color: #b8d9a8; }
+.pcard-badge { font-size: 10px; background: #fff3e0; color: #bf360c; border-radius: 6px; padding: 2px 7px; display: inline-block; margin-bottom: 6px; }
+.pcard-emoji { font-size: 38px; display: block; text-align: center; margin-bottom: 10px; }
+.pcard-name { font-size: 13px; font-weight: 500; color: #2c2c2a; margin-bottom: 2px; }
+.pcard-unit { font-size: 11px; color: #5f5e5a; margin-bottom: 10px; }
+.pcard-footer { display: flex; align-items: center; justify-content: space-between; }
+.pcard-price { font-size: 14px; font-weight: 500; color: #3a9a2e; }
+.add-btn { width: 28px; height: 28px; background: #3a9a2e; border-radius: 7px; display: flex; align-items: center; justify-content: center; border: none; cursor: pointer; }
+.add-btn i { color: #fff; font-size: 14px; }
+.promo-strip { background: #fff; border: 0.5px solid #e2edd9; border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+.promo-left { display: flex; align-items: center; gap: 14px; }
+.promo-icon { width: 44px; height: 44px; background: #eaf3de; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.promo-icon i { color: #3b6d11; font-size: 22px; }
+.promo-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.promo-sub { font-size: 12px; color: #5f5e5a; }
+.promo-code { background: #eaf3de; color: #27500a; border: 0.5px dashed #639922; border-radius: 8px; padding: 8px 16px; font-size: 13px; font-weight: 500; }
+.footer-bar { background: #fff; border-top: 0.5px solid #e2edd9; padding: 18px 28px; display: flex; align-items: center; justify-content: space-between; }
+.footer-logo { font-size: 14px; font-weight: 500; color: var(--color-text-secondary); }
+.footer-logo span { color: #3a9a2e; }
+.footer-links { display: flex; gap: 18px; }
+.footer-links a { font-size: 12px; color: #5f5e5a; text-decoration: none; }
+.footer-social { display: flex; gap: 12px; }
+.footer-social i { font-size: 18px; color: #5f5e5a; cursor: pointer; }
+</style>
+
+<h2 class="sr-only">Mockup da loja web HortiExpress — versão atualizada com header simplificado e textos mais escuros</h2>
+
+<div class="site">
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-icon"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+      <div class="nav-logo-text">Horti<span>Express</span></div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-search">
+        <i class="ti ti-search" aria-hidden="true"></i>
+        <input type="text" placeholder="Buscar produtos..." readonly>
+      </div>
+      <div class="nav-cart" aria-label="Carrinho">
+        <i class="ti ti-shopping-cart"></i>
+        <div class="cart-badge">3</div>
+      </div>
+      <div style="width:32px;height:32px;border-radius:50%;background:#eaf3de;display:flex;align-items:center;justify-content:center;cursor:pointer;">
+        <i class="ti ti-user" style="font-size:16px;color:#3b6d11;" aria-hidden="true"></i>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag"><i class="ti ti-truck" style="font-size:13px;" aria-hidden="true"></i> Entrega em até 2h</div>
+      <div class="hero-title">Fresquinho direto do produtor para sua mesa</div>
+      <div class="hero-sub">Frutas, legumes e verduras selecionados todos os dias. Frete grátis acima de R$50.</div>
+      <div class="hero-btns">
+        <button class="btn-white">Ver produtos</button>
+        <button class="btn-outline">Nossas ofertas</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card"><span class="hero-card-emoji">🥑</span><div class="hero-card-name">Abacate</div><div class="hero-card-price">R$ 4,90</div></div>
+      <div class="hero-card"><span class="hero-card-emoji">🍓</span><div class="hero-card-name">Morango</div><div class="hero-card-price">R$ 8,90</div></div>
+      <div class="hero-card"><span class="hero-card-emoji">🥦</span><div class="hero-card-name">Brócolis</div><div class="hero-card-price">R$ 4,99</div></div>
+    </div>
+  </div>
+
+  <div class="cats-bar">
+    <div class="cat-tab active"><i class="ti ti-layout-grid" style="font-size:14px;vertical-align:-2px;margin-right:5px;" aria-hidden="true"></i>Todos</div>
+    <div class="cat-tab">🍎 Frutas</div>
+    <div class="cat-tab">🥦 Legumes</div>
+    <div class="cat-tab">🥬 Verduras</div>
+    <div class="cat-tab">🌿 Orgânicos</div>
+    <div class="cat-tab">🥚 Ovos & laticínios</div>
+    <div class="cat-tab"><i class="ti ti-tag" style="font-size:14px;vertical-align:-2px;margin-right:4px;" aria-hidden="true"></i>Ofertas</div>
+  </div>
+
+  <div class="main">
+    <div class="section-header">
+      <span class="section-title">Destaques do dia</span>
+      <span class="see-all">Ver todos <i class="ti ti-arrow-right" style="font-size:13px;vertical-align:-1px;" aria-hidden="true"></i></span>
+    </div>
+    <div class="products">
+      <div class="pcard">
+        <span class="pcard-badge">Oferta</span>
+        <span class="pcard-emoji">🍓</span>
+        <div class="pcard-name">Morango</div>
+        <div class="pcard-unit">bandeja 300g</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 8,90</span><button class="add-btn" aria-label="Adicionar morango"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-emoji">🍌</span>
+        <div class="pcard-name">Banana prata</div>
+        <div class="pcard-unit">dúzia</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 6,50</span><button class="add-btn" aria-label="Adicionar banana"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-badge">Novidade</span>
+        <span class="pcard-emoji">🫐</span>
+        <div class="pcard-name">Mirtilo</div>
+        <div class="pcard-unit">caixinha 100g</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 12,90</span><button class="add-btn" aria-label="Adicionar mirtilo"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-emoji">🥦</span>
+        <div class="pcard-name">Brócolis</div>
+        <div class="pcard-unit">unidade</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 4,99</span><button class="add-btn" aria-label="Adicionar brócolis"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-badge">Oferta</span>
+        <span class="pcard-emoji">🍅</span>
+        <div class="pcard-name">Tomate italiano</div>
+        <div class="pcard-unit">kg</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 7,90</span><button class="add-btn" aria-label="Adicionar tomate"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-emoji">🥕</span>
+        <div class="pcard-name">Cenoura</div>
+        <div class="pcard-unit">kg</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 3,50</span><button class="add-btn" aria-label="Adicionar cenoura"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-emoji">🍋</span>
+        <div class="pcard-name">Limão siciliano</div>
+        <div class="pcard-unit">unidade</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 2,90</span><button class="add-btn" aria-label="Adicionar limão"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+      <div class="pcard">
+        <span class="pcard-emoji">🧅</span>
+        <div class="pcard-name">Cebola roxa</div>
+        <div class="pcard-unit">kg</div>
+        <div class="pcard-footer"><span class="pcard-price">R$ 5,80</span><button class="add-btn" aria-label="Adicionar cebola"><i class="ti ti-plus" aria-hidden="true"></i></button></div>
+      </div>
+    </div>
+
+    <div class="promo-strip">
+      <div class="promo-left">
+        <div class="promo-icon"><i class="ti ti-truck-delivery" aria-hidden="true"></i></div>
+        <div>
+          <div class="promo-title">Frete grátis na primeira compra</div>
+          <div class="promo-sub">Use o cupom abaixo e ganhe frete grátis independente do valor</div>
+        </div>
+      </div>
+      <div class="promo-code">HORTI10</div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <div class="footer-logo">Horti<span>Express</span> © 2026</div>
+    <div class="footer-links">
+      <a>Sobre nós</a>
+      <a>Contato</a>
+      <a>Política de privacidade</a>
+    </div>
+    <div class="footer-social">
+      <i class="ti ti-brand-instagram" aria-label="Instagram"></i>
+      <i class="ti ti-brand-whatsapp" aria-label="WhatsApp"></i>
+      <i class="ti ti-brand-facebook" aria-label="Facebook"></i>
+    </div>
+  </div>
+</div>

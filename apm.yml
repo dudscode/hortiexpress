@@ -1,0 +1,9 @@
+name: hortiexpress
+version: 1.0.0
+description: APM project for hortiexpress
+author: dudscode
+dependencies:
+  apm:
+  - dudscode/skills/packages/print-to-pdf
+  mcp: []
+scripts: {}

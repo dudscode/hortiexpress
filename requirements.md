@@ -1,0 +1,1 @@
+Preciso que com base no  hortiexpress_web_v2.html, você crie uma aplicação angula 17. Você deve sempre usar e separar em smart (pages) e dumb components, deve separar em components pensando em reaproveitamento, deve pensar em responsividade, deve  pode usar libs se necessario.
