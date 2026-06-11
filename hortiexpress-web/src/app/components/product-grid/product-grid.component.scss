@@ -1,0 +1,42 @@
+.main {
+  padding: 24px 28px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary, #2c2c2a);
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--color-brand, #3a9a2e);
+  cursor: pointer;
+
+  i-tabler {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.no-products {
+  color: var(--color-text-secondary, #5f5e5a);
+  padding: 24px 0;
+}
