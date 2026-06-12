@@ -224,7 +224,7 @@ delivery data; invalid e-mail blocks save with a field message.
 
 ### Implementation for User Story 4
 
-- [ ] T022 [US4] Create `ProfilePage` smart component in
+- [X] T022 [US4] Create `ProfilePage` smart component in
       `hortiexpress-web/src/app/pages/profile/` (`profile.page.ts`, `.scss`,
       `.spec.ts`): `NonNullableFormBuilder` form (fullName required/min 3, email
       required/email, phone required/pattern, street required, city required, zipCode
@@ -235,9 +235,9 @@ delivery data; invalid e-mail blocks save with a field message.
       validator, valid/invalid submit, feedback (100%) per
       [contracts/components.md](./contracts/components.md) "ProfilePage" (depends on
       T008, T010, T011).
-- [ ] T023 [US4] Register lazy route `perfil` in
+- [X] T023 [US4] Register lazy route `perfil` in
       `hortiexpress-web/src/app/app.routes.ts` (depends on T022).
-- [ ] T024 [US4] Write Playwright e2e spec `hortiexpress-web/e2e/profile.spec.ts`:
+- [X] T024 [US4] Write Playwright e2e spec `hortiexpress-web/e2e/profile.spec.ts`:
       pre-filled fields, edit + save + success feedback, updated data visible at
       checkout delivery section, invalid e-mail blocked with field error (Acceptance
       Scenarios 1–3 of US4).
