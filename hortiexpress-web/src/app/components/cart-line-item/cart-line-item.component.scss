@@ -1,0 +1,114 @@
+:host {
+  display: block;
+}
+
+.cline {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto auto;
+  align-items: center;
+  gap: var(--space-lg, 16px);
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border, #e2edd9);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-lg, 16px);
+}
+
+.cline-image {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: var(--radius-sm, 6px);
+}
+
+.cline-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #2c2c2a);
+}
+
+.cline-unit {
+  font-size: 12px;
+  color: var(--color-text-tertiary, #8a8a85);
+  margin-top: 2px;
+}
+
+.cline-price {
+  font-size: 12px;
+  color: var(--color-text-secondary, #444441);
+  margin-top: 4px;
+}
+
+.cline-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 8px);
+}
+
+.cline-decrement,
+.cline-increment {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border-strong, #d6e8d0);
+  border-radius: var(--radius-sm, 6px);
+  color: var(--color-text-primary, #2c2c2a);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-border-hover, #b8d9a8);
+  }
+}
+
+.cline-quantity-value {
+  min-width: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #2c2c2a);
+}
+
+.cline-subtotal {
+  min-width: 84px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary, #2c2c2a);
+}
+
+.cline-remove {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-danger, #e53935);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .cline {
+    grid-template-columns: 48px 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: var(--space-md, 12px);
+  }
+
+  .cline-image {
+    width: 48px;
+    height: 48px;
+  }
+
+  .cline-subtotal {
+    text-align: left;
+    grid-column: 2;
+  }
+
+  .cline-remove {
+    justify-self: end;
+  }
+}
