@@ -32,7 +32,7 @@ independently testable per story.
 
 **Purpose**: Establish a verified green baseline before touching code.
 
-- [ ] T001 Run the full quality baseline in `hortiexpress-web/`: `npx jest --coverage`
+- [X] T001 Run the full quality baseline in `hortiexpress-web/`: `npx jest --coverage`
       (must report 100% on all metrics), `npx playwright test` (16 e2e passing), and
       `npm run build` (no errors, initial bundle within budget). Abort and fix the
       environment if any gate is red before starting feature work.
