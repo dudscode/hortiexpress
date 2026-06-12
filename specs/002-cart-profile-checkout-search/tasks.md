@@ -161,7 +161,7 @@ retry; direct `/checkout` access with empty cart → guard message only.
 
 ### Implementation for User Story 2
 
-- [ ] T017 [US2] Create `CheckoutPage` smart component in
+- [X] T017 [US2] Create `CheckoutPage` smart component in
       `hortiexpress-web/src/app/pages/checkout/` (`checkout.page.ts`, `.scss`,
       `.spec.ts`): empty-cart guard (`lines()` empty && state ≠ SUCCESS → message +
       catalog link, no form); order summary from `lines()`/`totalPrice()`; delivery
@@ -176,9 +176,9 @@ retry; direct `/checkout` access with empty cart → guard message only.
       switching, all states, and submit paths (100%) per
       [contracts/components.md](./contracts/components.md) "CheckoutPage" (depends on
       T009, T010, T011).
-- [ ] T018 [US2] Register lazy route `checkout` in
+- [X] T018 [US2] Register lazy route `checkout` in
       `hortiexpress-web/src/app/app.routes.ts` (depends on T017).
-- [ ] T019 [US2] Write Playwright e2e spec `hortiexpress-web/e2e/checkout.spec.ts`:
+- [X] T019 [US2] Write Playwright e2e spec `hortiexpress-web/e2e/checkout.spec.ts`:
       happy path (add → cart → checkout → Pix → processing indicator → confirmation
       with `ped-` id → badge gone), card validation errors block submit, card `…0000`
       → error + retry succeeds, direct empty-cart access shows guard (Acceptance
