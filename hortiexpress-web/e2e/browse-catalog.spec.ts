@@ -12,6 +12,7 @@ test.describe('US1: browse the storefront catalog', () => {
       'placeholder',
       'Buscar produtos...',
     );
+    await expect(page.locator('app-navbar .nav-search input')).toBeEditable();
 
     await expect(page.locator('app-hero .hero-title')).toHaveText(
       'Fresquinho direto do produtor para sua mesa',
