@@ -198,14 +198,14 @@ category → intersection; clear → category view restored.
 
 ### Implementation for User Story 3
 
-- [ ] T020 [US3] Update `HomePage` in `hortiexpress-web/src/app/pages/home/`
+- [X] T020 [US3] Update `HomePage` in `hortiexpress-web/src/app/pages/home/`
       (`home.page.ts`, `.spec.ts`): inject `SearchService`; bind Navbar
       `[searchValue]`/`(searchChanged)`; `visibleProducts` = category products
       filtered by `normalizeText(name).includes(normalizeText(term))` when term
       non-empty; `#site-shell`/PDF untouched; spec covers accent/case match, clearing,
       category∩term composition, and no-match empty state (100%) (depends on T007,
       T011).
-- [ ] T021 [US3] Write Playwright e2e spec `hortiexpress-web/e2e/search.spec.ts`
+- [X] T021 [US3] Write Playwright e2e spec `hortiexpress-web/e2e/search.spec.ts`
       (Acceptance Scenarios 1–3 of US3) and update
       `hortiexpress-web/e2e/browse-catalog.spec.ts` to assert the search field is
       editable (replacing the feature-001 readonly assertion).
