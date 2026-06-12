@@ -12,6 +12,7 @@ import { CartService } from '../../core/services/cart.service';
 import { CategoryService } from '../../core/services/category.service';
 import { PdfExportService } from '../../core/services/pdf-export.service';
 import { ProductService } from '../../core/services/product.service';
+import { normalizeText, SearchService } from '../../core/services/search.service';
 
 @Component({
   selector: 'app-home',
@@ -27,7 +28,11 @@ import { ProductService } from '../../core/services/product.service';
   ],
   template: `
     <div id="site-shell" class="site">
-      <app-navbar [cartItemCount]="cartItemCount()" />
+      <app-navbar
+        [cartItemCount]="cartItemCount()"
+        [searchValue]="searchTerm()"
+        (searchChanged)="onSearchChanged($event)"
+      />
       <app-hero />
       <app-category-tabs
         [categories]="categories()"
@@ -67,6 +72,7 @@ export class HomePage {
   private readonly categoryService = inject(CategoryService);
   private readonly cartService = inject(CartService);
   private readonly pdfExportService = inject(PdfExportService);
+  private readonly searchService = inject(SearchService);
 
   protected readonly PdfExportState = PdfExportState;
 
@@ -75,12 +81,22 @@ export class HomePage {
 
   readonly categories = this.categoryService.categories;
   readonly selectedCategoryId = signal(this.categoryService.defaultCategoryId());
-  readonly visibleProducts = computed(() =>
-    this.productService.productsByCategory(this.selectedCategoryId()),
-  );
+  readonly searchTerm = this.searchService.term;
+  readonly visibleProducts = computed(() => {
+    const categoryProducts = this.productService.productsByCategory(this.selectedCategoryId());
+    const term = normalizeText(this.searchTerm());
+    if (term.length === 0) {
+      return categoryProducts;
+    }
+    return categoryProducts.filter((product) => normalizeText(product.name).includes(term));
+  });
 
   onCategorySelected(categoryId: string): void {
     this.selectedCategoryId.set(categoryId);
+  }
+
+  onSearchChanged(term: string): void {
+    this.searchService.setTerm(term);
   }
 
   onAddToCart(productId: string): void {

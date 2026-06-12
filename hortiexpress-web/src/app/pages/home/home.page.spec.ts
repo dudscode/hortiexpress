@@ -7,8 +7,10 @@ import { TablerIconsProvider } from 'angular-tabler-icons';
 
 import { APP_ICONS } from '../../core/icons';
 import { PdfExportState } from '../../core/models/pdf-export-state.model';
+import { Product, ProductBadge } from '../../core/models/product.model';
 import { PdfExportService } from '../../core/services/pdf-export.service';
 import { ProductService } from '../../core/services/product.service';
+import { SearchService } from '../../core/services/search.service';
 import { HomePage } from './home.page';
 
 registerLocaleData(localePt);
@@ -128,6 +130,145 @@ describe('HomePage', () => {
     expect(el.querySelector('.no-products')?.textContent).toContain(
       'Nenhum produto encontrado',
     );
+  });
+
+  describe('navbar search (US3)', () => {
+    const SEARCH_CATALOG: Product[] = [
+      {
+        id: 'limao-siciliano',
+        name: 'Limão siciliano',
+        imageUrl: 'assets/products/limao-siciliano.jpg',
+        categoryId: 'frutas',
+        unit: 'kg',
+        price: 9.9,
+        badge: ProductBadge.NONE,
+      },
+      {
+        id: 'morango',
+        name: 'Morango',
+        imageUrl: 'assets/products/morango.jpg',
+        categoryId: 'frutas',
+        unit: 'bandeja 300g',
+        price: 8.9,
+        badge: ProductBadge.OFERTA,
+      },
+      {
+        id: 'cenoura',
+        name: 'Cenoura',
+        imageUrl: 'assets/products/cenoura.jpg',
+        categoryId: 'legumes',
+        unit: 'kg',
+        price: 3.5,
+        badge: ProductBadge.NONE,
+      },
+    ];
+
+    beforeEach(async () => {
+      TestBed.resetTestingModule();
+      await TestBed.configureTestingModule({
+        imports: [HomePage],
+        providers: [
+          provideRouter([]),
+          TablerIconsProvider.pick(APP_ICONS),
+          {
+            provide: PdfExportService,
+            useValue: { state: pdfState.asReadonly(), exportCurrentView },
+          },
+          {
+            provide: ProductService,
+            useValue: {
+              products: signal(SEARCH_CATALOG).asReadonly(),
+              productsByCategory: (categoryId: string) =>
+                categoryId === 'todos'
+                  ? SEARCH_CATALOG
+                  : SEARCH_CATALOG.filter((product) => product.categoryId === categoryId),
+            },
+          },
+        ],
+      }).compileComponents();
+
+      fixture = TestBed.createComponent(HomePage);
+      component = fixture.componentInstance;
+      fixture.detectChanges();
+    });
+
+    function searchInput(): HTMLInputElement {
+      return (fixture.nativeElement as HTMLElement).querySelector(
+        'app-navbar .nav-search input',
+      ) as HTMLInputElement;
+    }
+
+    function typeSearch(value: string): void {
+      const input = searchInput();
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+    }
+
+    function cardNames(): string[] {
+      return Array.from(
+        (fixture.nativeElement as HTMLElement).querySelectorAll('app-product-card .pcard-name'),
+      ).map((name) => name.textContent?.trim() ?? '');
+    }
+
+    it('filters products by name ignoring case and accents ("limao" matches "Limão siciliano")', () => {
+      typeSearch('limao');
+      expect(cardNames()).toEqual(['Limão siciliano']);
+
+      typeSearch('LIMÃO');
+      expect(cardNames()).toEqual(['Limão siciliano']);
+    });
+
+    it('forwards typed values to the SearchService', () => {
+      typeSearch('limao');
+
+      expect(TestBed.inject(SearchService).term()).toBe('limao');
+    });
+
+    it('keeps the navbar field in sync with the search term', () => {
+      TestBed.inject(SearchService).setTerm('mor');
+      fixture.detectChanges();
+
+      expect(searchInput().value).toBe('mor');
+      expect(cardNames()).toEqual(['Morango']);
+    });
+
+    it('composes the term with the selected category (intersection)', () => {
+      component.onCategorySelected('frutas');
+      typeSearch('mo');
+
+      expect(cardNames()).toEqual(['Morango']);
+    });
+
+    it('shows the existing empty state when the category and term do not intersect', () => {
+      component.onCategorySelected('frutas');
+      typeSearch('cenoura');
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('app-product-card').length).toBe(0);
+      expect(el.querySelector('.no-products')?.textContent).toContain(
+        'Nenhum produto encontrado',
+      );
+    });
+
+    it('shows the existing empty state when no product matches the term', () => {
+      typeSearch('abacaxi');
+
+      const el = fixture.nativeElement as HTMLElement;
+      expect(el.querySelectorAll('app-product-card').length).toBe(0);
+      expect(el.querySelector('.no-products')?.textContent).toContain(
+        'Nenhum produto encontrado',
+      );
+    });
+
+    it('clearing the term restores the selected category view', () => {
+      component.onCategorySelected('frutas');
+      typeSearch('limao');
+      expect(cardNames()).toEqual(['Limão siciliano']);
+
+      typeSearch('');
+      expect(cardNames()).toEqual(['Limão siciliano', 'Morango']);
+    });
   });
 
   describe('"Salvar em PDF" control (US4)', () => {
