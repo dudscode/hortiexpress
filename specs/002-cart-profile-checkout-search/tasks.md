@@ -48,19 +48,19 @@ every user story.
 
 **⚠️ CRITICAL**: No user story page work can begin until this phase is complete.
 
-- [ ] T002 [P] Create `CartLine` projection model in
+- [X] T002 [P] Create `CartLine` projection model in
       `hortiexpress-web/src/app/core/models/cart-line.model.ts` per
       [data-model.md](./data-model.md) "CartLine".
-- [ ] T003 [P] Create `UserProfile` model in
+- [X] T003 [P] Create `UserProfile` model in
       `hortiexpress-web/src/app/core/models/user-profile.model.ts` per
       [data-model.md](./data-model.md) "UserProfile".
-- [ ] T004 [P] Create `PaymentMethod` enum, `PaymentDetails`, `OrderItem`, and `Order`
+- [X] T004 [P] Create `PaymentMethod` enum, `PaymentDetails`, `OrderItem`, and `Order`
       in `hortiexpress-web/src/app/core/models/order.model.ts` per
       [data-model.md](./data-model.md).
-- [ ] T005 [P] Create `CheckoutState` enum (`IDLE`, `PROCESSING`, `SUCCESS`, `ERROR`)
+- [X] T005 [P] Create `CheckoutState` enum (`IDLE`, `PROCESSING`, `SUCCESS`, `ERROR`)
       in `hortiexpress-web/src/app/core/models/checkout-state.model.ts` per
       [data-model.md](./data-model.md) "CheckoutState".
-- [ ] T006 Evolve `CartService` in
+- [X] T006 Evolve `CartService` in
       `hortiexpress-web/src/app/core/services/cart.service.ts` and `.spec.ts`: add
       `removeItem(productId)`, `decrementItem(productId)` (removes line at quantity 0),
       `clear()`, plus computed `lines: Signal<CartLine[]>` (joins `ProductService`,
@@ -68,15 +68,15 @@ every user story.
       `addItem`/`totalItemCount` behavior unchanged; spec covers all new
       methods/branches and regressions (100%) per
       [contracts/services.md](./contracts/services.md) "CartService" (depends on T002).
-- [ ] T007 [P] Create `SearchService` and exported `normalizeText()` util in
+- [X] T007 [P] Create `SearchService` and exported `normalizeText()` util in
       `hortiexpress-web/src/app/core/services/search.service.ts` + `.spec.ts`
       (term signal, `setTerm`, `clear`; NFD diacritic-stripping; 100%) per
       [contracts/services.md](./contracts/services.md) "SearchService".
-- [ ] T008 [P] Create `ProfileService` in
+- [X] T008 [P] Create `ProfileService` in
       `hortiexpress-web/src/app/core/services/profile.service.ts` + `.spec.ts`
       (profile signal with plausible pt-BR mock defaults, `updateProfile`; 100%) per
       [contracts/services.md](./contracts/services.md) "ProfileService" (depends on T003).
-- [ ] T009 Create `CheckoutService` in
+- [X] T009 Create `CheckoutService` in
       `hortiexpress-web/src/app/core/services/checkout.service.ts` + `.spec.ts`:
       `state`/`lastOrder` signals and `finalizePayment(details)` implementing
       IDLE|ERROR→PROCESSING→SUCCESS|ERROR with injectable ~1.2s delay, no-op while
@@ -86,12 +86,12 @@ every user story.
       writable-signal mocks covering every transition (100%) per
       [contracts/services.md](./contracts/services.md) "CheckoutService" (depends on
       T004, T005, T006, T008).
-- [ ] T010 [P] Create shared `FormField` wrapper (label input, conditional
+- [X] T010 [P] Create shared `FormField` wrapper (label input, conditional
       `role="alert"` error input, `<ng-content>` projection, corporate styling) in
       `hortiexpress-web/src/app/components/shared/form-field/` with
       `form-field.component.ts`, `.scss`, `.spec.ts` (100%) per
       [contracts/components.md](./contracts/components.md) "FormField".
-- [ ] T011 Update `Navbar` in `hortiexpress-web/src/app/components/navbar/`
+- [X] T011 Update `Navbar` in `hortiexpress-web/src/app/components/navbar/`
       (`.ts`, `.scss`, `.spec.ts`): editable search input with
       `searchValue` input + `searchChanged` output (raw value per keystroke,
       `aria-label="Buscar produtos"`), `RouterLink` navigation (logo → `/`, cart →
@@ -99,7 +99,7 @@ every user story.
       emission, link targets, and badge regression (100%) per
       [contracts/components.md](./contracts/components.md) "Navbar" (note: feature-001
       e2e asserting the readonly search must be updated in T021).
-- [ ] T012 Add wildcard route `{ path: '**', redirectTo: '' }` to
+- [X] T012 Add wildcard route `{ path: '**', redirectTo: '' }` to
       `hortiexpress-web/src/app/app.routes.ts` (story routes are added per story);
       verify `npx jest` stays green.
 
