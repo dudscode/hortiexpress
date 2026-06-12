@@ -120,14 +120,14 @@ catalog link, hidden badge, and no checkout action.
 
 ### Implementation for User Story 1
 
-- [ ] T013 [P] [US1] Create `CartLineItem` dumb component (`line` input;
+- [X] T013 [P] [US1] Create `CartLineItem` dumb component (`line` input;
       `increment`/`decrement`/`remove` outputs; photo, name, unit, BRL unit price,
       quantity between −/+ controls, line subtotal; remove control with
       `aria-label="Remover <name>"`) in
       `hortiexpress-web/src/app/components/cart-line-item/` with `.ts`, `.scss`,
       `.spec.ts` (100%) per [contracts/components.md](./contracts/components.md)
       "CartLineItem" (depends on T002).
-- [ ] T014 [US1] Create `CartPage` smart component in
+- [X] T014 [US1] Create `CartPage` smart component in
       `hortiexpress-web/src/app/pages/cart/` (`cart.page.ts`, `.scss`, `.spec.ts`):
       compose `Navbar` + content + `Footer`; render one `CartLineItem` per
       `lines()` wiring outputs to `CartService.addItem`/`decrementItem`/`removeItem`;
@@ -136,10 +136,10 @@ catalog link, hidden badge, and no checkout action.
       states and all handlers (100%) per
       [contracts/components.md](./contracts/components.md) "CartPage" (depends on
       T006, T011, T013).
-- [ ] T015 [US1] Register lazy route `carrinho` →
+- [X] T015 [US1] Register lazy route `carrinho` →
       `loadComponent: () => import('./pages/cart/cart.page')` in
       `hortiexpress-web/src/app/app.routes.ts` (depends on T014).
-- [ ] T016 [US1] Write Playwright e2e spec
+- [X] T016 [US1] Write Playwright e2e spec
       `hortiexpress-web/e2e/cart-management.spec.ts`: add 2 products → navbar cart →
       lines/total correct → +/− updates subtotal/total/badge → decrement at 1 removes
       line → remove all → empty state + hidden badge + no checkout button (Acceptance
