@@ -1,0 +1,112 @@
+.site {
+  font-family: var(--font-sans);
+  background: var(--color-bg-page);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: var(--space-2xl, 28px) var(--space-xl, 24px);
+  flex: 1;
+}
+
+.cart-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary, #2c2c2a);
+  margin: 0 0 var(--space-xl, 24px);
+}
+
+.cart-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 12px);
+}
+
+.cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border-strong, #d6e8d0);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-lg, 16px);
+  margin-top: var(--space-xl, 24px);
+}
+
+.cart-summary-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary, #444441);
+}
+
+.cart-summary-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text-primary, #2c2c2a);
+}
+
+.cart-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg, 16px);
+  margin-top: var(--space-xl, 24px);
+}
+
+.cart-back {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-brand-dark, #3b6d11);
+  text-decoration: underline;
+}
+
+.cart-checkout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-brand, #3a9a2e);
+  color: var(--color-surface, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-md, 12px) var(--space-xl, 24px);
+
+  &:hover {
+    background: var(--color-brand-dark, #3b6d11);
+  }
+}
+
+.cart-empty {
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border, #e2edd9);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-2xl, 28px);
+  text-align: center;
+}
+
+.cart-empty-message {
+  font-size: 14px;
+  color: var(--color-text-secondary, #444441);
+  margin: 0 0 var(--space-lg, 16px);
+}
+
+@media (max-width: 600px) {
+  .cart {
+    padding: var(--space-xl, 24px) var(--space-lg, 16px);
+  }
+
+  .cart-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+  }
+}
