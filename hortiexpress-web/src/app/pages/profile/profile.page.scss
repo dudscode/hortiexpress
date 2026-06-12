@@ -1,0 +1,114 @@
+.site {
+  font-family: var(--font-sans);
+  background: var(--color-bg-page);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-2xl, 28px) var(--space-xl, 24px);
+  flex: 1;
+}
+
+.profile-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text-primary, #2c2c2a);
+  margin: 0 0 var(--space-sm, 8px);
+}
+
+.profile-subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary, #444441);
+  margin: 0 0 var(--space-xl, 24px);
+}
+
+.profile-section {
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border, #e2edd9);
+  border-radius: var(--radius-lg, 12px);
+  padding: var(--space-xl, 24px);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md, 12px);
+}
+
+.profile-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg, 16px);
+}
+
+.profile-input {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-primary, #2c2c2a);
+  background: var(--color-surface, #fff);
+  border: 0.5px solid var(--color-border-strong, #d6e8d0);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-sm, 8px) var(--space-md, 12px);
+  width: 100%;
+  box-sizing: border-box;
+
+  &:focus {
+    outline: 2px solid var(--color-brand, #3a9a2e);
+    outline-offset: 1px;
+  }
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-lg, 16px);
+  margin-top: var(--space-sm, 8px);
+}
+
+.profile-saved {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-brand-dark, #3b6d11);
+  margin: 0;
+}
+
+.profile-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  background: var(--color-brand, #3a9a2e);
+  color: var(--color-surface, #fff);
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-md, 12px) var(--space-xl, 24px);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-brand-dark, #3b6d11);
+  }
+}
+
+@media (max-width: 600px) {
+  .profile {
+    padding: var(--space-xl, 24px) var(--space-lg, 16px);
+  }
+
+  .profile-row {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    text-align: center;
+  }
+}
