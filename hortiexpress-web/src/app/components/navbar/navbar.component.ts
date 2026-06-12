@@ -1,32 +1,39 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TablerIconsModule } from 'angular-tabler-icons';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [TablerIconsModule],
+  imports: [RouterLink, TablerIconsModule],
   template: `
     <nav class="navbar">
-      <div class="nav-logo">
+      <a class="nav-logo" routerLink="/">
         <div class="nav-logo-icon">
           <i-tabler name="leaf" aria-hidden="true"></i-tabler>
         </div>
         <div class="nav-logo-text">Horti<span>Express</span></div>
-      </div>
+      </a>
       <div class="nav-right">
         <div class="nav-search">
           <i-tabler name="search" aria-hidden="true"></i-tabler>
-          <input type="text" placeholder="Buscar produtos..." readonly />
+          <input
+            type="text"
+            placeholder="Buscar produtos..."
+            aria-label="Buscar produtos"
+            [value]="searchValue()"
+            (input)="onSearchInput($event)"
+          />
         </div>
-        <div class="nav-cart" aria-label="Carrinho">
+        <a class="nav-cart" routerLink="/carrinho" aria-label="Carrinho">
           <i-tabler name="shopping-cart"></i-tabler>
           @if (cartItemCount() > 0) {
             <span class="cart-badge">{{ cartItemCount() }}</span>
           }
-        </div>
-        <div class="nav-user" aria-label="Conta">
+        </a>
+        <a class="nav-user" routerLink="/perfil" aria-label="Conta">
           <i-tabler name="user" aria-hidden="true"></i-tabler>
-        </div>
+        </a>
       </div>
     </nav>
   `,
@@ -35,4 +42,11 @@ import { TablerIconsModule } from 'angular-tabler-icons';
 })
 export class NavbarComponent {
   readonly cartItemCount = input<number>(0);
+  readonly searchValue = input<string>('');
+
+  readonly searchChanged = output<string>();
+
+  onSearchInput(event: Event): void {
+    this.searchChanged.emit((event.target as HTMLInputElement).value);
+  }
 }

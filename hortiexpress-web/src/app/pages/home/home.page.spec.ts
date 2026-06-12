@@ -2,6 +2,7 @@ import { registerLocaleData } from '@angular/common';
 import localePt from '@angular/common/locales/pt';
 import { signal, WritableSignal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TablerIconsProvider } from 'angular-tabler-icons';
 
 import { APP_ICONS } from '../../core/icons';
@@ -25,6 +26,7 @@ describe('HomePage', () => {
     await TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [
+        provideRouter([]),
         TablerIconsProvider.pick(APP_ICONS),
         {
           provide: PdfExportService,

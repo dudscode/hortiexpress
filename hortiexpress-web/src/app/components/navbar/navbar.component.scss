@@ -12,6 +12,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  text-decoration: none;
 }
 
 .nav-logo-icon {
@@ -79,6 +80,9 @@
 .nav-cart {
   position: relative;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
 
   i-tabler {
     width: 22px;
@@ -113,6 +117,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  text-decoration: none;
 
   i-tabler {
     width: 16px;
