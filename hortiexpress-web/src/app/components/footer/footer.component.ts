@@ -1,10 +1,9 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { TablerIconsModule } from 'angular-tabler-icons';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [TablerIconsModule],
+  imports: [],
   template: `
     <div class="footer-bar">
       <div class="footer-logo">Horti<span>Express</span> © 2026</div>
@@ -14,9 +13,11 @@ import { TablerIconsModule } from 'angular-tabler-icons';
         <a>Política de privacidade</a>
       </div>
       <div class="footer-social">
-        <i-tabler name="brand-instagram" aria-label="Instagram"></i-tabler>
-        <i-tabler name="brand-whatsapp" aria-label="WhatsApp"></i-tabler>
-        <i-tabler name="brand-facebook" aria-label="Facebook"></i-tabler>
+        <a aria-label="Instagram">Instagram</a>
+        <span class="footer-social-sep" aria-hidden="true">·</span>
+        <a aria-label="WhatsApp">WhatsApp</a>
+        <span class="footer-social-sep" aria-hidden="true">·</span>
+        <a aria-label="Facebook">Facebook</a>
       </div>
     </div>
   `,

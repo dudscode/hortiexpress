@@ -1,7 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TablerIconsProvider } from 'angular-tabler-icons';
 
-import { APP_ICONS } from '../../core/icons';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
@@ -10,7 +8,6 @@ describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [FooterComponent],
-      providers: [TablerIconsProvider.pick(APP_ICONS)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
@@ -29,10 +26,15 @@ describe('FooterComponent', () => {
     expect(links).toEqual(['Sobre nós', 'Contato', 'Política de privacidade']);
   });
 
-  it('renders the three social icons with accessible labels', () => {
+  it('renders the three social text links with accessible labels', () => {
     expect(query('[aria-label="Instagram"]')).not.toBeNull();
     expect(query('[aria-label="WhatsApp"]')).not.toBeNull();
     expect(query('[aria-label="Facebook"]')).not.toBeNull();
+
+    const links = Array.from(
+      fixture.nativeElement.querySelectorAll('.footer-social a') as NodeListOf<HTMLElement>,
+    ).map((a) => a.textContent?.trim());
+    expect(links).toEqual(['Instagram', 'WhatsApp', 'Facebook']);
   });
 
   it('renders the logo text containing "HortiExpress"', () => {
