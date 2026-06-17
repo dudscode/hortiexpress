@@ -1,7 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TablerIconsProvider } from 'angular-tabler-icons';
 
-import { APP_ICONS } from '../../core/icons';
 import { PromoStripComponent } from './promo-strip.component';
 
 describe('PromoStripComponent', () => {
@@ -10,7 +8,6 @@ describe('PromoStripComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [PromoStripComponent],
-      providers: [TablerIconsProvider.pick(APP_ICONS)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PromoStripComponent);
