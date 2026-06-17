@@ -9,9 +9,7 @@ import { TablerIconsModule } from 'angular-tabler-icons';
   template: `
     <nav class="navbar">
       <a class="nav-logo" routerLink="/">
-        <div class="nav-logo-icon">
-          <i-tabler name="leaf" aria-hidden="true"></i-tabler>
-        </div>
+        <div class="nav-logo-icon" aria-hidden="true">H</div>
         <div class="nav-logo-text">Horti<span>Express</span></div>
       </a>
       <div class="nav-right">

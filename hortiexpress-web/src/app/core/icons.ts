@@ -1,9 +1,5 @@
 import {
   IconApple,
-  IconArrowRight,
-  IconBrandFacebook,
-  IconBrandInstagram,
-  IconBrandWhatsapp,
   IconBread,
   IconCarrot,
   IconCheese,
@@ -14,8 +10,6 @@ import {
   IconSearch,
   IconShoppingCart,
   IconTag,
-  IconTruck,
-  IconTruckDelivery,
   IconUser,
 } from 'angular-tabler-icons/icons';
 
@@ -26,10 +20,6 @@ import {
  */
 export const APP_ICONS = {
   IconApple,
-  IconArrowRight,
-  IconBrandFacebook,
-  IconBrandInstagram,
-  IconBrandWhatsapp,
   IconBread,
   IconCarrot,
   IconCheese,
@@ -40,7 +30,5 @@ export const APP_ICONS = {
   IconSearch,
   IconShoppingCart,
   IconTag,
-  IconTruck,
-  IconTruckDelivery,
   IconUser,
 };
