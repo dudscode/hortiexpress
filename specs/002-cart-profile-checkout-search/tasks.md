@@ -289,15 +289,15 @@ feature-001 flows and responsive e2e still pass.
 
 **Purpose**: Final coverage, build/run verification, documentation, full regression.
 
-- [ ] T031 Run `npx jest --coverage` in `hortiexpress-web/` and close any gaps until
+- [X] T031 Run `npx jest --coverage` in `hortiexpress-web/` and close any gaps until
       100% statements/branches/functions/lines across all specs (Constitution II).
-- [ ] T032 Run `npm run build` (production — initial bundle within 500 kB budget via
+- [X] T032 Run `npm run build` (production — initial bundle within 500 kB budget via
       lazy routes) and `npm start` in `hortiexpress-web/`, confirming both succeed
       (Constitution IV).
-- [ ] T033 [P] Update `hortiexpress-web/README.md`: new routes (`/carrinho`, `/perfil`,
+- [X] T033 [P] Update `hortiexpress-web/README.md`: new routes (`/carrinho`, `/perfil`,
       `/checkout`), search behavior, simulated-payment contract (card ending `0000`
       fails deterministically), formal visual identity note (Constitution V).
-- [ ] T034 Full regression: `npx playwright test` (all 9 specs — 4 new + 5
+- [X] T034 Full regression: `npx playwright test` (all 9 specs — 4 new + 5
       feature-001 gates) green; verify SC-008–SC-014 manually per
       [quickstart.md](./quickstart.md) §2.
 
