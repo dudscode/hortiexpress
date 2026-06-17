@@ -34,7 +34,7 @@ npm install
 | `/` | `HomePage` | Catálogo com busca ao vivo e filtro por categoria |
 | `/carrinho` | `CartPage` | Carrinho editável com totais em BRL |
 | `/checkout` | `CheckoutPage` | Checkout simulado (Pix ou cartão) |
-| `/perfil` | `ProfilePage` | Edição dos dados do cliente |
+| `/perfil` | `ProfilePage` | Edição dos dados do cliente + histórico de vendas (mock) |
 
 As páginas de carrinho, checkout e perfil são carregadas de forma lazy (`loadComponent`)
 para manter o bundle inicial abaixo de 500 kB (atualmente ~275 kB).
@@ -58,6 +58,8 @@ Páginas *smart* (injetam serviços, mantêm estado): `HomePage`, `CartPage`,
 - **`SearchService`** — termo de busca, `term: Signal<string>`, `setTerm`, `clear`, e a
   função utilitária exportada `normalizeText` (lowercase + NFD + remoção de diacríticos).
 - **`ProfileService`** — perfil editável do cliente com dados fictícios pt-BR como padrão.
+- **`SalesHistoryService`** — gera 60 registros fictícios de vendas (`records: Signal<SaleRecord[]>`)
+  a partir do catálogo do `ProductService`, exibidos na seção "Minhas vendas" do perfil.
 - **`CheckoutService`** — máquina de estados de pagamento: `state: Signal<CheckoutState>`
   (IDLE → PROCESSING → SUCCESS | ERROR), `lastOrder: Signal<Order | null>`,
   `finalizePayment(details)` e `reset`. Delay simulado de ~1,2s.
@@ -80,6 +82,15 @@ O `CheckoutService` simula o processamento de pagamento com um delay de ~1,2s:
 - Cart vazio → erro imediato sem formulário (guard `lines().length === 0 && state() !== SUCCESS`).
 - Em `SUCCESS`, o carrinho é zerado e o `lastOrder` retém um snapshot imutável do pedido
   (id `ped-<epoch>`, preços congelados, snapshot do perfil de entrega).
+
+### Histórico de vendas no perfil
+
+A página `/perfil` exibe, abaixo do formulário de dados pessoais, a seção "Minhas
+vendas": uma tabela somente leitura com cabeçalho (Produto, Quantidade, Preço
+unitário, Total, Data da venda) e exatamente 60 linhas geradas pelo
+`SalesHistoryService` a partir do catálogo de produtos existente. Valores em BRL
+(`CurrencyPipe`) e datas em `dd/MM/yyyy` (`DatePipe`); a tabela rola horizontalmente
+em telas estreitas (a partir de 320px).
 
 ### Identidade visual formal (US5)
 
@@ -106,9 +117,9 @@ do PDF e a geração é 100% client-side.
 
 ## Testes
 
-- **Unitários (Jest + jest-preset-angular)**: 25 suites, 221 testes; cobertura global de
+- **Unitários (Jest + jest-preset-angular)**: 26 suites, 229 testes; cobertura global de
   100% (statements, branches, functions e lines) — `npm run test:coverage`.
-- **End-to-end (Playwright)**: 9 specs, 32 cenários:
+- **End-to-end (Playwright)**: 9 specs, 34 cenários:
   - `browse-catalog.spec.ts` — catálogo completo + campo de busca editável
   - `category-filter.spec.ts` — filtro por categoria + estado vazio
   - `add-to-cart.spec.ts` — carrinho e badge no navbar
@@ -117,7 +128,8 @@ do PDF e a geração é 100% client-side.
   - `cart-management.spec.ts` — carrinho editável, totais, estado vazio
   - `checkout.spec.ts` — fluxo Pix/cartão, falha e retentar, guard de carrinho vazio
   - `search.spec.ts` — busca ao vivo insensível a acento/caixa, interseção com categoria
-  - `profile.spec.ts` — edição do perfil, validações, dados na entrega do checkout
+  - `profile.spec.ts` — edição do perfil, validações, dados na entrega do checkout,
+    histórico de vendas (header + 60 linhas, layout sem overflow a 375px)
 
 ## Notas
 

@@ -1,3 +1,4 @@
+import { CurrencyPipe, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,6 +8,7 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { FormFieldComponent } from '../../components/shared/form-field/form-field.component';
 import { CartService } from '../../core/services/cart.service';
 import { ProfileService } from '../../core/services/profile.service';
+import { SalesHistoryService } from '../../core/services/sales-history.service';
 
 /** Accepts "(DD) DDDDD-DDDD", "(DD) DDDD-DDDD" or 10–11 plain digits (FR-019). */
 const PHONE_PATTERN = /^(\(\d{2}\) \d{4,5}-\d{4}|\d{10,11})$/;
@@ -42,7 +44,14 @@ const ERROR_MESSAGES: Record<string, Record<string, string>> = {
 @Component({
   selector: 'app-profile',
   standalone: true,
-  imports: [ReactiveFormsModule, NavbarComponent, FooterComponent, FormFieldComponent],
+  imports: [
+    ReactiveFormsModule,
+    NavbarComponent,
+    FooterComponent,
+    FormFieldComponent,
+    CurrencyPipe,
+    DatePipe,
+  ],
   template: `
     <div class="site">
       <app-navbar [cartItemCount]="cartItemCount()" />
@@ -127,6 +136,34 @@ const ERROR_MESSAGES: Record<string, Record<string, string>> = {
             </div>
           </form>
         </section>
+
+        <section class="sales-history">
+          <h2>Minhas vendas</h2>
+          <div class="sales-history-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Produto</th>
+                  <th>Quantidade</th>
+                  <th>Preço unitário</th>
+                  <th>Total</th>
+                  <th>Data da venda</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (record of salesRecords(); track record.id) {
+                  <tr>
+                    <td>{{ record.productName }}</td>
+                    <td>{{ record.quantity }}</td>
+                    <td>{{ record.unitPrice | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</td>
+                    <td>{{ record.total | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR' }}</td>
+                    <td>{{ record.soldAt | date: 'dd/MM/yyyy' }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
       </main>
       <app-footer />
     </div>
@@ -137,9 +174,13 @@ const ERROR_MESSAGES: Record<string, Record<string, string>> = {
 export class ProfilePage {
   private readonly profileService = inject(ProfileService);
   private readonly cartService = inject(CartService);
+  private readonly salesHistoryService = inject(SalesHistoryService);
   private readonly fb = inject(NonNullableFormBuilder);
 
   readonly cartItemCount = this.cartService.totalItemCount;
+
+  /** 60 mocked sale records shown in the "Minhas vendas" table (FR-004). */
+  readonly salesRecords = this.salesHistoryService.records;
 
   private readonly savedState = signal(false);
 

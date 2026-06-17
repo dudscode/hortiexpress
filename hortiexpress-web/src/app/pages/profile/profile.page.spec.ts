@@ -1,3 +1,5 @@
+import { registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TablerIconsProvider } from 'angular-tabler-icons';
@@ -7,6 +9,8 @@ import { APP_ICONS } from '../../core/icons';
 import { CartService } from '../../core/services/cart.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { ProfilePage } from './profile.page';
+
+registerLocaleData(localePt);
 
 describe('ProfilePage', () => {
   let fixture: ComponentFixture<ProfilePage>;
@@ -232,6 +236,52 @@ describe('ProfilePage', () => {
 
     it('returns null for an unknown control name', () => {
       expect(component.errorFor('inexistente')).toBeNull();
+    });
+  });
+
+  describe('sales history (US1)', () => {
+    function salesSection(): HTMLElement | null {
+      return el().querySelector('section.sales-history');
+    }
+
+    function headerCells(): string[] {
+      return Array.from(el().querySelectorAll('.sales-history thead th')).map(
+        (cell) => cell.textContent?.trim() ?? '',
+      );
+    }
+
+    function rows(): NodeListOf<HTMLTableRowElement> {
+      return el().querySelectorAll('.sales-history tbody tr');
+    }
+
+    it('renders the "Minhas vendas" section', () => {
+      expect(salesSection()).toBeTruthy();
+      expect(salesSection()?.querySelector('h2')?.textContent?.trim()).toBe('Minhas vendas');
+    });
+
+    it('renders the expected column headers', () => {
+      expect(headerCells()).toEqual([
+        'Produto',
+        'Quantidade',
+        'Preço unitário',
+        'Total',
+        'Data da venda',
+      ]);
+    });
+
+    it('renders exactly 60 sale rows sourced from SalesHistoryService', () => {
+      expect(rows().length).toBe(60);
+      expect(rows().length).toBe(component.salesRecords().length);
+    });
+
+    it('renders each row with five formatted cells', () => {
+      const firstRow = rows()[0];
+      const cells = firstRow.querySelectorAll('td');
+      const record = component.salesRecords()[0];
+
+      expect(cells.length).toBe(5);
+      expect(cells[0].textContent?.trim()).toBe(record.productName);
+      expect(cells[1].textContent?.trim()).toBe(String(record.quantity));
     });
   });
 

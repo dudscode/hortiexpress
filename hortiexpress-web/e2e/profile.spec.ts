@@ -65,3 +65,36 @@ test.describe('US4: editable customer profile', () => {
     await expect(page.getByLabel('E-mail')).toHaveValue('maria.oliveira@example.com');
   });
 });
+
+// Feature 003 — Sales history section on the profile page
+test.describe('US1: sales history on the profile page', () => {
+  test('shows the "Minhas vendas" table with header and 60 rows', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel('Conta').click();
+
+    const section = page.locator('section.sales-history');
+    await expect(section.locator('h2')).toHaveText('Minhas vendas');
+    await expect(section.locator('thead th')).toHaveText([
+      'Produto',
+      'Quantidade',
+      'Preço unitário',
+      'Total',
+      'Data da venda',
+    ]);
+    await expect(section.locator('tbody tr')).toHaveCount(60);
+  });
+
+  test('keeps the sales table usable without horizontal page overflow at 375px', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto('/');
+    await page.getByLabel('Conta').click();
+
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    const clientWidth = await page.evaluate(() => document.documentElement.clientWidth);
+
+    expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
+    await expect(page.locator('section.sales-history tbody tr')).toHaveCount(60);
+  });
+});
