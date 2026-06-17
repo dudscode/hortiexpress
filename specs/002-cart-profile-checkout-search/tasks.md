@@ -256,28 +256,28 @@ feature-001 flows and responsive e2e still pass.
 
 ### Implementation for User Story 5
 
-- [ ] T025 [US5] Refresh design tokens in
+- [X] T025 [US5] Refresh design tokens in
       `hortiexpress-web/src/styles/_tokens.scss` (cool-neutral text palette, weights
       400/600, `--shadow-card`, radius 8–10px, brand green kept as single accent) and
       apply any global adjustments in `hortiexpress-web/src/styles.scss`.
-- [ ] T026 [P] [US5] Formalize `Hero` in `hortiexpress-web/src/app/components/hero/`
+- [X] T026 [P] [US5] Formalize `Hero` in `hortiexpress-web/src/app/components/hero/`
       (remove truck icon from the tag — textual pill; sober button/typography
       styling) updating `.ts`, `.scss`, `.spec.ts`.
-- [ ] T027 [P] [US5] Formalize `ProductGrid` ("Ver todos" as plain text link, no
+- [X] T027 [P] [US5] Formalize `ProductGrid` ("Ver todos" as plain text link, no
       arrow icon) and `PromoStrip` (remove icon block, typographic layout) in
       `hortiexpress-web/src/app/components/product-grid/` and
       `hortiexpress-web/src/app/components/promo-strip/`, updating `.ts`, `.scss`,
       `.spec.ts` of each.
-- [ ] T028 [P] [US5] Formalize `Footer` in
+- [X] T028 [P] [US5] Formalize `Footer` in
       `hortiexpress-web/src/app/components/footer/`: social icons → text links
       "Instagram · WhatsApp · Facebook" (keep aria-labels), update `.ts`, `.scss`,
       `.spec.ts`.
-- [ ] T029 [US5] Replace the Navbar leaf icon with a typographic "H" monogram in
+- [X] T029 [US5] Replace the Navbar leaf icon with a typographic "H" monogram in
       `hortiexpress-web/src/app/components/navbar/` (`.ts`, `.scss`, `.spec.ts`) and
       prune `hortiexpress-web/src/app/core/icons.ts` to functional icons only
       (search, cart, user, plus/minus/trash, file-type-pdf), updating any spec/e2e
       referencing removed icons (depends on T026–T028 to know final icon usage).
-- [ ] T030 [US5] Run the full e2e suite (`npx playwright test`) and fix any visual-pass
+- [X] T030 [US5] Run the full e2e suite (`npx playwright test`) and fix any visual-pass
       breakage in `hortiexpress-web/e2e/*.spec.ts` without loosening behavioral
       asserts; `responsive.spec.ts` must pass unchanged.
 
