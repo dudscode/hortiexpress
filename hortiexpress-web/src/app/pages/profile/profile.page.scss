@@ -108,7 +108,41 @@
     font-size: 18px;
     font-weight: 600;
     color: var(--color-text-primary, #2c2c2a);
-    margin: 0 0 var(--space-md, 12px);
+    margin: 0;
+  }
+}
+
+.sales-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md, 12px);
+  margin-bottom: var(--space-md, 12px);
+}
+
+.sales-history-actions {
+  display: flex;
+  gap: var(--space-sm, 8px);
+  flex-shrink: 0;
+}
+
+.sales-history-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  background: var(--color-surface, #fff);
+  color: var(--color-brand, #3a9a2e);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0.5px solid var(--color-brand, #3a9a2e);
+  border-radius: var(--radius-md, 8px);
+  padding: var(--space-sm, 8px) var(--space-md, 12px);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--color-bg-page, #f7faf5);
   }
 }
 

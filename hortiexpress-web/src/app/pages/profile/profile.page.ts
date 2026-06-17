@@ -6,7 +6,10 @@ import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angula
 import { FooterComponent } from '../../components/footer/footer.component';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { FormFieldComponent } from '../../components/shared/form-field/form-field.component';
+import { SaleRecord } from '../../core/models/sale-record.model';
 import { CartService } from '../../core/services/cart.service';
+import { CsvColumn, CsvExportService } from '../../core/services/csv-export.service';
+import { BrandingHeader, ExcelExportService } from '../../core/services/excel-export.service';
 import { ProfileService } from '../../core/services/profile.service';
 import { SalesHistoryService } from '../../core/services/sales-history.service';
 
@@ -15,6 +18,15 @@ const PHONE_PATTERN = /^(\(\d{2}\) \d{4,5}-\d{4}|\d{10,11})$/;
 
 /** CEP with optional hyphen: "01310-100" or "01310100" (FR-019). */
 const CEP_PATTERN = /^\d{5}-?\d{3}$/;
+
+/** Logo da Horti Express usado no cabeçalho do .xlsx exportado (asset local, mantém proporção 438x258). */
+const SALES_HISTORY_BRANDING: BrandingHeader = {
+  title: 'MINHAS VENDINHAS',
+  logoAssetPath: 'assets/products/logo.jpg',
+  logoExtension: 'jpeg',
+  logoWidth: 160,
+  logoHeight: 94,
+};
 
 const ERROR_MESSAGES: Record<string, Record<string, string>> = {
   fullName: {
@@ -138,7 +150,25 @@ const ERROR_MESSAGES: Record<string, Record<string, string>> = {
         </section>
 
         <section class="sales-history">
-          <h2>Minhas vendas</h2>
+          <div class="sales-history-header">
+            <h2>Minhas vendas</h2>
+            <div class="sales-history-actions">
+              <button
+                class="sales-history-export"
+                type="button"
+                (click)="exportSalesHistoryToCsv()"
+              >
+                Exportar CSV
+              </button>
+              <button
+                class="sales-history-export"
+                type="button"
+                (click)="exportSalesHistoryToExcel()"
+              >
+                Exportar Excel
+              </button>
+            </div>
+          </div>
           <div class="sales-history-scroll">
             <table>
               <thead>
@@ -175,7 +205,18 @@ export class ProfilePage {
   private readonly profileService = inject(ProfileService);
   private readonly cartService = inject(CartService);
   private readonly salesHistoryService = inject(SalesHistoryService);
+  private readonly csvExportService = inject(CsvExportService);
+  private readonly excelExportService = inject(ExcelExportService);
   private readonly fb = inject(NonNullableFormBuilder);
+
+  /** Colunas exportadas em "Minhas vendas" — somente campos exibidos na tabela. */
+  private readonly salesHistoryColumns: CsvColumn<SaleRecord>[] = [
+    { header: 'Produto', value: (record) => record.productName },
+    { header: 'Quantidade', value: (record) => record.quantity },
+    { header: 'Preço unitário', value: (record) => record.unitPrice },
+    { header: 'Total', value: (record) => record.total },
+    { header: 'Data da venda', value: (record) => record.soldAt },
+  ];
 
   readonly cartItemCount = this.cartService.totalItemCount;
 
@@ -230,5 +271,24 @@ export class ProfilePage {
     }
     this.profileService.updateProfile(this.form.getRawValue());
     this.savedState.set(true);
+  }
+
+  /** Baixa "Minhas vendas" como CSV usando os dados já carregados (sem nova requisição). */
+  exportSalesHistoryToCsv(): void {
+    this.csvExportService.exportData(
+      this.salesRecords(),
+      this.salesHistoryColumns,
+      'minhas-vendas.csv',
+    );
+  }
+
+  /** Baixa "Minhas vendas" como .xlsx com logo e título no cabeçalho (sem nova requisição de dados). */
+  exportSalesHistoryToExcel(): void {
+    void this.excelExportService.exportDataWithBranding(
+      this.salesRecords(),
+      this.salesHistoryColumns,
+      SALES_HISTORY_BRANDING,
+      'minhas-vendas.xlsx',
+    );
   }
 }
